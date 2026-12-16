@@ -1,6 +1,6 @@
 # Week 07
 
-> 本周课件已整理到 `course_materials/week07/`；深度调研四课的配套代码位于 `course_code/week07/7-1/course-kit-student/`。本页按课件与教学包内容整理课程索引与要点。
+> 本周课件已整理到 `course_materials/week07/`；深度调研四课的配套代码位于 `course_code/week07/7-2/course-kit-student/`。本页按课件与教学包内容整理课程索引与要点。
 
 | 小节 | 主题 | 主要内容 |
 | --- | --- | --- |
@@ -22,9 +22,9 @@
 | [2-3](../../course_materials/week07/2-X_深度调研/2-3_交叉验证证据链与报告生成.pdf) | 交叉验证、证据链与报告生成 | 引用链接存在不代表结论成立，先检查来源独立性、时间/版本/口径/实验条件的可比性以及支持、反向或证据不足关系；用 `claim_id`、`evidence_id`、`source_id`、`locator`、`excerpt`、`relation` 组织证据矩阵，把“便宜”“安全”“效果最好”等复合评价拆成可核验主张；报告区分事实、推断与建议，支持且条件一致时给有条件结论，冲突时并列依据，证据不足时保留未知；生成 Markdown 与 HTML 报告，保留引用 ID、运行记录与版本，修正冲突后重新生成并检查摘要与正文一致。 |
 | [2-4](../../course_materials/week07/2-X_深度调研/2-4_工程化运行成本控制与Skill评估迭代.pdf) | 工程化运行、成本控制与 Skill 评估迭代 | 部署平台与运行工具是两件事，研究任务要分别约束上下文容量、单次输出、Run 累计 Token 预算、工具次数/并发/超时；评估同时看结果质量（完成度、证据、分析、报告可用性）与执行过程（失败处理、权限边界、停止原因、耗时/Token/人工复核）；固定任务、材料、模型与评分标准做 A/B，记录代码、Skill、模板与材料版本、运行配置和 `run_id`，在响应后累计用量并处理警告/硬停止阈值；最后用小型评估集、程序检查 + 模型评分 + 人工复核、v1→v2 单规则修改和四次作业串成完整研究平台案例。 |
 
-## 7-1 课程代码
+## 7-2 课程代码
 
-- `7-1/course-kit-student/`：配套 2-X 深度调研四课的离线教学包，要求 Python 3.10+，默认不调用模型、不需要网络或 API Key。入口 `course.py` 提供 `doctor`、`plan`、`collect`、`extract`、`report`、`check`、`run`、`evaluate`、`compare` 等命令。
+- `7-2/course-kit-student/`：配套 2-X 深度调研四课的离线教学包，要求 Python 3.10+，默认不调用模型、不需要网络或 API Key。入口 `course.py` 提供 `doctor`、`plan`、`collect`、`extract`、`report`、`check`、`run`、`evaluate`、`compare` 等命令。
 - `skill/SKILL.md`、`adapters/mapping.py`、`claims/workbook.json` 分别是四课的学生修改区；`fixtures/` 保存公开快照与教学合成材料，`answers/` 与 `run-examples/` 保存参考结果，`tests/` 为包级检查，`docs/` 提供实验指南、字段约定与可选 DeerFlow 真机接入说明。
 - 常用验证：`python3 course.py doctor`、`python3 -m unittest discover -s tests -v`。离线模式只验证字段、来源关联、失败处理、报告一致性和课程策略，不把 Python 工作线程称为子 Agent，也不证明模型质量。
 
@@ -32,5 +32,5 @@
 
 - `course_materials/week07/`：`1-1` 至 `1-8` 八份 DeerFlow 企业级 Agent 平台架构解析课件，覆盖请求生命周期、Agent 工厂与工具、中间件与上下文、沙箱、子 Agent 与 Skills、检查点恢复、插件扩展和评估体系。
 - `course_materials/week07/2-X_深度调研/`：`2-1` 至 `2-4` 四份 60 分钟深度调研专题课件，按“研究任务与 Skill → 多源资料与任务编排 → 交叉验证与报告 → 运行成本与评估迭代”递进。
-- `course_code/week07/7-1/course-kit-student/`：深度调研四课的离线教学代码包，覆盖研究计划、资料映射、证据矩阵、报告检查、运行预算与 A/B 评估。
-- `1-1` 至 `1-8` 的架构解析课件未附配套源码；`7-1` 教学包服务于 2-X 深度调研四课，不应与 DeerFlow 架构课件混为同一套实现。
+- `course_code/week07/7-2/course-kit-student/`：深度调研四课的离线教学代码包，覆盖研究计划、资料映射、证据矩阵、报告检查、运行预算与 A/B 评估。
+- `1-1` 至 `1-8` 的架构解析课件未附配套源码；`7-2` 教学包服务于 2-X 深度调研四课，不应与 DeerFlow 架构课件混为同一套实现。
