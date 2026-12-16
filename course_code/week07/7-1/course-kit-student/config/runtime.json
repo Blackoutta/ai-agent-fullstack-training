@@ -1,0 +1,6 @@
+{
+  "controlled_budget_tokens": 80,
+  "controlled_timeout_seconds": 2,
+  "offline_workers": 2,
+  "note": "课程受控测试参数，不是 DeerFlow 默认值，也不控制真实模型账单。"
+}

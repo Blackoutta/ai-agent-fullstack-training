@@ -1,0 +1,13 @@
+{
+  "engine": "bounded_python_workers_not_llm_subagents",
+  "tasks": [],
+  "findings": [],
+  "uncovered_dimensions": [
+    "效果",
+    "部署",
+    "权限",
+    "成本",
+    "维护"
+  ],
+  "failures": []
+}

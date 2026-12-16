@@ -1,0 +1,21 @@
+{
+  "commands_passed": 49,
+  "package_tests": 6,
+  "instructor_tests": 25,
+  "cli_workflow": "four sequential lessons and submissions passed in a path containing spaces",
+  "real_tool_wrappers": "passed using installed LangChain and DeerFlow imports without model calls",
+  "live_model_agent_subagent_sandbox": "not_run_no_provider_or_sandbox_integration_claim",
+  "generated_at": "2026-11-22T03:48:21.107826+00:00",
+  "deerflow_reference_commit": "60f4349115b3e49423da544c23ffdccaf56d8bb2",
+  "scope": "离线工作流、分课提交、真实 Tool 包装器无模型预检；未执行真实模型/子 Agent/沙箱/云部署",
+  "learner_hours": 2,
+  "teaching_hours": 4,
+  "lessons": 4,
+  "slides": 72,
+  "original_acceptance_criteria": 13,
+  "html": {
+    "citation_links": 17,
+    "citation_navigation": true,
+    "mobile_horizontal_overflow": false
+  }
+}

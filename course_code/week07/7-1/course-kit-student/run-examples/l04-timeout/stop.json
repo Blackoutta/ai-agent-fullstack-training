@@ -1,0 +1,13 @@
+{
+  "reason": "controlled_timeout",
+  "stage": "after_plan_before_tools",
+  "controlled": true,
+  "observed": 5,
+  "limit": 2,
+  "not_completed": [
+    "collect",
+    "extract",
+    "claims",
+    "report"
+  ]
+}

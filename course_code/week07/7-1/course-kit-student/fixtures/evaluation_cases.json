@@ -1,0 +1,19 @@
+{
+  "development": [
+    "complete",
+    "missing",
+    "changed"
+  ],
+  "heldout": [
+    "heldout"
+  ],
+  "faults": [
+    "empty",
+    "error",
+    "partial",
+    "budget",
+    "timeout",
+    "grader_error"
+  ],
+  "note": "保留样例用于观察过拟合；本教学包不是完整企业基准。不要用开发样例分数报告泛化能力。"
+}

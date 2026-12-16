@@ -1,0 +1,32 @@
+{
+  "engine": "bounded_python_workers_not_llm_subagents",
+  "tasks": [],
+  "findings": [],
+  "uncovered_dimensions": [
+    "效果",
+    "部署",
+    "权限",
+    "成本",
+    "维护"
+  ],
+  "failures": [
+    {
+      "tool": "public_snapshot",
+      "call_id": "public-7fa056d8",
+      "status": "error",
+      "error": "controlled_read_failure",
+      "retry_count": 0,
+      "controlled": true,
+      "mode": "snapshot"
+    },
+    {
+      "tool": "internal_snapshot",
+      "call_id": "internal-b91ae948",
+      "status": "error",
+      "error": "controlled_read_failure",
+      "retry_count": 0,
+      "controlled": true,
+      "mode": "snapshot"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课程研究报告</title><style>body{font:17px/1.7 system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 24px;color:#203b32;background:#fafbf8}h1,h2,h3{color:#175943}section{border-top:1px solid #ccd8d1;padding:12px 0}pre,blockquote{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ed;padding:15px}a{color:#155d81}.notice{background:#fff0cd;padding:16px}.matrix{overflow-x:auto}table{width:100%;min-width:650px;border-collapse:collapse}th,td{padding:12px;border:1px solid #ccd8d1;vertical-align:top;text-align:left}th{background:#edf2ed}small{color:#4b5e55}</style><body><h1>企业知识库 RAG 选型研究报告</h1><p class="notice">结构检查通过；仍待人工核验语义。离线教学：固定公开快照 + 明确标注的合成内部材料；确定性流程和人工证据矩阵，无 LLM 调用。</p><p>运行标识：course-4ef8a02a1f36434496e4087545e54259</p><h2>研究范围</h2><p>比较企业知识库 RAG 方案 A、B、C，面向内部研发知识检索，按效果、部署、权限、成本、维护分析。仅用课程固定资料，交付技术报告、管理层摘要与证据清单。</p><nav><a href="#claims">结论</a> · <a href="#sources">证据与来源</a></nav><h2>管理层摘要</h2><p>claim_01：pgvector 0.8.0 默认执行精确最近邻搜索，也可以添加近似索引；这不是 RAG 业务效果排名。（supported）；条件：pgvector 0.8.0 README 索引章节；默认搜索与添加近似索引的配置不同。</p><p>claim_02：“pgvector 所有版本都不支持迭代索引扫描”的旧观点不能沿用；0.8.0 文档提供该能力及扫描限制。（conflict）；条件：合成旧观点只基于 0.7.4 的部分阅读；官方材料为 0.8.0。属于版本和适用范围差异，已解释。</p><p>claim_03：目前不能判断 A、B、C 哪种方案总成本最低。（insufficient）；条件：课程资料未包含同一硬件、数据量、并发和运维口径下的成本。</p><h2>选型比较矩阵</h2><p>课程预置的资料整理；不是产品测评或模型自动评分。未知项保留为待验证。</p><div class="matrix"><table><thead><tr><th>维度</th><th>A Chroma</th><th>B Qdrant</th><th>C pgvector</th></tr></thead><tbody><tr><th>效果</th><td>没有统一业务效果数据<br><small>需同一语料、检索和生成指标</small><br></td><td>没有统一业务效果数据<br><small>不能根据部署示例推断效果</small><br></td><td>文档区分默认精确搜索与近似索引<br><small>0.8.0 文档说明，不是 RAG 实测排名</small><br><a href="#source-src_03">src_03</a></td></tr><tr><th>部署</th><td>README 展示 Python 内存原型入口<br><small>0.5.20 示例，生产部署仍待核查</small><br><a href="#source-src_01">src_01</a></td><td>README 展示本地 Docker 启动入口<br><small>1.12.1 示例，生产参数仍待核查</small><br><a href="#source-src_02">src_02</a></td><td>当前选取片段没有核验完整安装流程<br><small>需阅读安装章节并实测环境</small><br></td></tr><tr><th>权限</th><td>项目组隔离是否满足尚未验证<br><small>合成材料仅定义业务需求</small><br><a href="#source-src_05">src_05</a></td><td>项目组隔离是否满足尚未验证<br><small>需求不是产品能力证据</small><br><a href="#source-src_05">src_05</a></td><td>项目组隔离是否满足尚未验证<br><small>需独立验证配置与访问边界</small><br><a href="#source-src_05">src_05</a></td></tr><tr><th>成本</th><td>总成本未知<br><small>缺硬件、负载、模型与运维口径</small><br><a href="#source-src_05">src_05</a></td><td>总成本未知<br><small>没有统一报价与用量数据</small><br><a href="#source-src_05">src_05</a></td><td>总成本未知<br><small>不能从开源或现有数据库推断最低成本</small><br><a href="#source-src_05">src_05</a></td></tr><tr><th>维护</th><td>固定教学版本 0.5.20<br><small>无升级成本或生产运维评估</small><br><a href="#source-src_01">src_01</a></td><td>固定教学版本 1.12.1<br><small>无升级成本或生产运维评估</small><br><a href="#source-src_02">src_02</a></td><td>核对 0.7.4 与 0.8.0 的版本范围<br><small>不能把旧版片段的缺项泛化到所有版本</small><br><a href="#source-src_03">src_03</a> <a href="#source-src_04">src_04</a></td></tr></tbody></table></div><h2 id="claims">逐条核验</h2><section><h3>claim_01 pgvector 0.8.0 默认执行精确最近邻搜索，也可以添加近似索引；这不是 RAG 业务效果排名。</h3><p>状态：supported</p><p>条件：pgvector 0.8.0 README 索引章节；默认搜索与添加近似索引的配置不同。</p><p>原文直接区分两种行为；召回率描述不能替代统一业务基准。</p><p><a href="#source-src_03">src_03</a> · src_03:L203-L214 · support</p><blockquote>## Indexing
+
+By default, pgvector performs exact nearest neighbor search, which provides perfect recall.
+
+You can add an index to use approximate nearest neighbor search, which trades some recall for speed. Unlike typical indexes, you will see different results for queries after adding an approximate index.
+
+Supported index types are:
+
+- [HNSW](#hnsw)
+- [IVFFlat](#ivfflat)
+
+## HNSW</blockquote></section><section><h3>claim_02 “pgvector 所有版本都不支持迭代索引扫描”的旧观点不能沿用；0.8.0 文档提供该能力及扫描限制。</h3><p>状态：conflict</p><p>条件：合成旧观点只基于 0.7.4 的部分阅读；官方材料为 0.8.0。属于版本和适用范围差异，已解释。</p><p>保留合成旧观点仅为展示核验过程。它不是独立权威反证；应以固定版本官方原文收窄结论。</p><p><a href="#source-src_06">src_06</a> · src_06:L3-L6 · context</p><blockquote>当时的范围：仅看过 pgvector 0.7.4 README 的部分片段，未阅读后续版本、发布记录或源码。
+待核验旧观点：“pgvector 不支持 iterative index scans，因此所有版本遇到过滤不足都只能手动调参。”
+核验任务：该观点带有跨版本泛化；请与 pgvector 0.8.0 原文对照。不能把本合成观点当成权威反证。
+记录限制：没有统一基准、实测延迟、召回率或成本记录。没有读取到某项说明，不等于证明产品没有该功能。</blockquote><p><a href="#source-src_03">src_03</a> · src_03:L480-L485 · support</p><blockquote>*Added in 0.8.0*
+
+With approximate indexes, queries with filtering can return less results since filtering is applied *after* the index is scanned. Starting with 0.8.0, you can enable iterative index scans, which will automatically scan more of the index until enough results are found (or it reaches `hnsw.max_scan_tuples` or `ivfflat.max_probes`).
+
+Iterative scans can use strict or relaxed ordering.
+</blockquote></section><section><h3>claim_03 目前不能判断 A、B、C 哪种方案总成本最低。</h3><p>状态：insufficient</p><p>条件：课程资料未包含同一硬件、数据量、并发和运维口径下的成本。</p><p>合成需求明确缺少测算输入；需补统一工作负载、报价、模型消耗和运维工时，不能按开源或安装方式推断总成本。</p><p><a href="#source-src_05">src_05</a> · src_05:L3-L7 · context</p><blockquote>业务场景：内部研发知识检索。候选 A=Chroma 0.5.20，B=Qdrant 1.12.1，C=pgvector 0.8.0；这些仅是固定教学版本。
+部署条件：优先使用受控本地环境。权限需求：区分项目组，禁止跨项目读取；具体产品是否满足仍需独立验证。
+质量要求：报告应覆盖效果、部署、权限、成本、维护五个维度；保留版本、条件和证据不足。
+成本缺口：未提供统一硬件、数据量、并发、模型费用或运维工时，因此不能据此计算或比较总成本。
+资料范围：四份公开 README 快照，加本需求说明和旧版评估备忘。未做任何产品性能测试。</blockquote></section><h2>方法与限制</h2><p>没有统一基准或报价，不能比较总体效果或总成本。教学合成内部材料仅表达虚构业务约束。Trace 不单独证明结论正确。</p><h2 id="sources">证据与来源</h2><section id="source-src_01"><h3>src_01 chroma-core/chroma 0.5.20 README</h3><p>版本：0.5.20 · 获取：2026-11-22T03:29:56.273657+00:00 · synthetic=False</p><p><a href="https://github.com/chroma-core/chroma/blob/f18f28a99025b02e5253ea53edebabb994d45297/README.md" rel="noreferrer">公开原文</a> · <a href="snapshots/src_01.md">本地完整快照</a></p><p>获取运行：course-4ef8a02a1f36434496e4087545e54259 · 调用：public-761d3d44</p><p>src_01:L32-L43</p><pre>The core API is only 4 functions (run our [💡 Google Colab](https://colab.research.google.com/drive/1QEzFyqnoFxq7LUGyP1vzR4iLt9PpCDXv?usp=sharing) or [Replit template](https://replit.com/@swyx/BasicChromaStarter?v=1)):
+
+```python
+import chromadb
+# setup Chroma in-memory, for easy prototyping. Can add persistence easily!
+client = chromadb.Client()
+
+# Create collection. get_collection, get_or_create_collection, delete_collection also available!
+collection = client.create_collection(&quot;all-my-documents&quot;)
+
+# Add docs to the collection. Can also update and delete. Row-based API coming soon!
+collection.add(</pre></section><section id="source-src_02"><h3>src_02 qdrant/qdrant v1.12.1 README</h3><p>版本：v1.12.1 · 获取：2026-11-22T03:29:57.797842+00:00 · synthetic=False</p><p><a href="https://github.com/qdrant/qdrant/blob/9c20e9e27960228019b4606f137ca82b42fc3e66/README.md" rel="noreferrer">公开原文</a> · <a href="snapshots/src_02.md">本地完整快照</a></p><p>获取运行：course-4ef8a02a1f36434496e4087545e54259 · 调用：public-761d3d44</p><p>src_02:L48-L61</p><pre>client = QdrantClient(path=&quot;path/to/db&quot;)  # Persists changes to disk, fast prototyping
+```
+
+### Client-Server
+
+To experience the full power of Qdrant locally, run the container with this command:
+
+```bash
+docker run -p 6333:6333 qdrant/qdrant
+```
+
+Now you can connect to this with any client, including Python:
+
+```python</pre></section><section id="source-src_03"><h3>src_03 pgvector/pgvector v0.8.0 README</h3><p>版本：v0.8.0 · 获取：2026-11-22T03:29:56.062874+00:00 · synthetic=False</p><p><a href="https://github.com/pgvector/pgvector/blob/2627c5ff775ae6d7aef0c430121ccf857842d2f2/README.md" rel="noreferrer">公开原文</a> · <a href="snapshots/src_03.md">本地完整快照</a></p><p>获取运行：course-4ef8a02a1f36434496e4087545e54259 · 调用：public-761d3d44</p><p>src_03:L203-L214</p><pre>## Indexing
+
+By default, pgvector performs exact nearest neighbor search, which provides perfect recall.
+
+You can add an index to use approximate nearest neighbor search, which trades some recall for speed. Unlike typical indexes, you will see different results for queries after adding an approximate index.
+
+Supported index types are:
+
+- [HNSW](#hnsw)
+- [IVFFlat](#ivfflat)
+
+## HNSW</pre><p>src_03:L480-L485</p><pre>*Added in 0.8.0*
+
+With approximate indexes, queries with filtering can return less results since filtering is applied *after* the index is scanned. Starting with 0.8.0, you can enable iterative index scans, which will automatically scan more of the index until enough results are found (or it reaches `hnsw.max_scan_tuples` or `ivfflat.max_probes`).
+
+Iterative scans can use strict or relaxed ordering.
+</pre></section><section id="source-src_04"><h3>src_04 pgvector/pgvector v0.7.4 README</h3><p>版本：v0.7.4 · 获取：2026-11-22T03:29:56.212110+00:00 · synthetic=False</p><p><a href="https://github.com/pgvector/pgvector/blob/103ac50f1a90b47a72003e8e8628a55ec372f202/README.md" rel="noreferrer">公开原文</a> · <a href="snapshots/src_04.md">本地完整快照</a></p><p>获取运行：course-4ef8a02a1f36434496e4087545e54259 · 调用：public-761d3d44</p><p>src_04:L197-L208</p><pre>## Indexing
+
+By default, pgvector performs exact nearest neighbor search, which provides perfect recall.
+
+You can add an index to use approximate nearest neighbor search, which trades some recall for speed. Unlike typical indexes, you will see different results for queries after adding an approximate index.
+
+Supported index types are:
+
+- [HNSW](#hnsw) - added in 0.5.0
+- [IVFFlat](#ivfflat)
+
+## HNSW</pre></section><section id="source-src_05"><h3>src_05 教学合成研发知识库需求</h3><p>版本：teaching-v1 · 获取：2026-11-22T03:34:45.438805+00:00 · synthetic=True</p><p>course://synthetic/src_05 · <a href="snapshots/src_05.md">本地完整快照</a></p><p>获取运行：course-4ef8a02a1f36434496e4087545e54259 · 调用：internal-5c750183</p><p>src_05:L3-L7</p><pre>业务场景：内部研发知识检索。候选 A=Chroma 0.5.20，B=Qdrant 1.12.1，C=pgvector 0.8.0；这些仅是固定教学版本。
+部署条件：优先使用受控本地环境。权限需求：区分项目组，禁止跨项目读取；具体产品是否满足仍需独立验证。
+质量要求：报告应覆盖效果、部署、权限、成本、维护五个维度；保留版本、条件和证据不足。
+成本缺口：未提供统一硬件、数据量、并发、模型费用或运维工时，因此不能据此计算或比较总成本。
+资料范围：四份公开 README 快照，加本需求说明和旧版评估备忘。未做任何产品性能测试。</pre></section><section id="source-src_06"><h3>src_06 教学合成旧版评估备忘</h3><p>版本：teaching-v1 · 获取：2026-11-22T03:34:45.438805+00:00 · synthetic=True</p><p>course://synthetic/src_06 · <a href="snapshots/src_06.md">本地完整快照</a></p><p>获取运行：course-4ef8a02a1f36434496e4087545e54259 · 调用：internal-5c750183</p><p>src_06:L3-L6</p><pre>当时的范围：仅看过 pgvector 0.7.4 README 的部分片段，未阅读后续版本、发布记录或源码。
+待核验旧观点：“pgvector 不支持 iterative index scans，因此所有版本遇到过滤不足都只能手动调参。”
+核验任务：该观点带有跨版本泛化；请与 pgvector 0.8.0 原文对照。不能把本合成观点当成权威反证。
+记录限制：没有统一基准、实测延迟、召回率或成本记录。没有读取到某项说明，不等于证明产品没有该功能。</pre></section></body></html>

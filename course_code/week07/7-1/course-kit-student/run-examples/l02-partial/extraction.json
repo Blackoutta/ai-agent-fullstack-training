@@ -1,0 +1,173 @@
+{
+  "engine": "bounded_python_workers_not_llm_subagents",
+  "tasks": [
+    {
+      "task_id": "extract-01",
+      "source_ids": [
+        "src_01"
+      ],
+      "dimensions": [
+        "效果",
+        "部署",
+        "权限",
+        "成本",
+        "维护"
+      ],
+      "output_fields": [
+        "finding",
+        "source_id",
+        "locator",
+        "limitations"
+      ]
+    },
+    {
+      "task_id": "extract-02",
+      "source_ids": [
+        "src_02"
+      ],
+      "dimensions": [
+        "效果",
+        "部署",
+        "权限",
+        "成本",
+        "维护"
+      ],
+      "output_fields": [
+        "finding",
+        "source_id",
+        "locator",
+        "limitations"
+      ]
+    },
+    {
+      "task_id": "extract-03",
+      "source_ids": [
+        "src_03"
+      ],
+      "dimensions": [
+        "效果",
+        "部署",
+        "权限",
+        "成本",
+        "维护"
+      ],
+      "output_fields": [
+        "finding",
+        "source_id",
+        "locator",
+        "limitations"
+      ]
+    },
+    {
+      "task_id": "extract-04",
+      "source_ids": [
+        "src_04"
+      ],
+      "dimensions": [
+        "效果",
+        "部署",
+        "权限",
+        "成本",
+        "维护"
+      ],
+      "output_fields": [
+        "finding",
+        "source_id",
+        "locator",
+        "limitations"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "task_id": "extract-01",
+      "source_id": "src_01",
+      "finding": "Chroma 固定版本 README 给出内存原型的 Python 示例；不据此推断生产权限或成本。",
+      "locator": "src_01:L32-L43",
+      "excerpt": "The core API is only 4 functions (run our [💡 Google Colab](https://colab.research.google.com/drive/1QEzFyqnoFxq7LUGyP1vzR4iLt9PpCDXv?usp=sharing) or [Replit template](https://replit.com/@swyx/BasicChromaStarter?v=1)):\n\n```python\nimport chromadb\n# setup Chroma in-memory, for easy prototyping. Can add persistence easily!\nclient = chromadb.Client()\n\n# Create collection. get_collection, get_or_create_collection, delete_collection also available!\ncollection = client.create_collection(\"all-my-documents\")\n\n# Add docs to the collection. Can also update and delete. Row-based API coming soon!\ncollection.add(",
+      "dimensions": [
+        "部署",
+        "维护"
+      ],
+      "limitations": [
+        "固定版本短片段；不是全文阅读，也不是性能测试。"
+      ],
+      "extraction_mode": "deterministic_annotated_passage"
+    },
+    {
+      "task_id": "extract-02",
+      "source_id": "src_02",
+      "finding": "Qdrant 固定版本 README 给出本地 Docker 运行入口；仍需独立验证生产配置。",
+      "locator": "src_02:L48-L61",
+      "excerpt": "client = QdrantClient(path=\"path/to/db\")  # Persists changes to disk, fast prototyping\n```\n\n### Client-Server\n\nTo experience the full power of Qdrant locally, run the container with this command:\n\n```bash\ndocker run -p 6333:6333 qdrant/qdrant\n```\n\nNow you can connect to this with any client, including Python:\n\n```python",
+      "dimensions": [
+        "部署",
+        "维护"
+      ],
+      "limitations": [
+        "固定版本短片段；不是全文阅读，也不是性能测试。"
+      ],
+      "extraction_mode": "deterministic_annotated_passage"
+    },
+    {
+      "task_id": "extract-03",
+      "source_id": "src_03",
+      "finding": "pgvector 0.8.0 文档区分默认精确搜索与近似索引，不等价于业务 RAG 效果评测。",
+      "locator": "src_03:L203-L214",
+      "excerpt": "## Indexing\n\nBy default, pgvector performs exact nearest neighbor search, which provides perfect recall.\n\nYou can add an index to use approximate nearest neighbor search, which trades some recall for speed. Unlike typical indexes, you will see different results for queries after adding an approximate index.\n\nSupported index types are:\n\n- [HNSW](#hnsw)\n- [IVFFlat](#ivfflat)\n\n## HNSW",
+      "dimensions": [
+        "效果",
+        "维护"
+      ],
+      "limitations": [
+        "固定版本短片段；不是全文阅读，也不是性能测试。"
+      ],
+      "extraction_mode": "deterministic_annotated_passage"
+    },
+    {
+      "task_id": "extract-03",
+      "source_id": "src_03",
+      "finding": "pgvector 文档说明从 0.8.0 起可启用 iterative index scans，并有停止限制。",
+      "locator": "src_03:L480-L485",
+      "excerpt": "*Added in 0.8.0*\n\nWith approximate indexes, queries with filtering can return less results since filtering is applied *after* the index is scanned. Starting with 0.8.0, you can enable iterative index scans, which will automatically scan more of the index until enough results are found (or it reaches `hnsw.max_scan_tuples` or `ivfflat.max_probes`).\n\nIterative scans can use strict or relaxed ordering.\n",
+      "dimensions": [
+        "效果",
+        "维护"
+      ],
+      "limitations": [
+        "固定版本短片段；不是全文阅读，也不是性能测试。"
+      ],
+      "extraction_mode": "deterministic_annotated_passage"
+    },
+    {
+      "task_id": "extract-04",
+      "source_id": "src_04",
+      "finding": "pgvector 0.7.4 的索引章节作为历史版本对照；片段未提及某功能不能证明不存在。",
+      "locator": "src_04:L197-L208",
+      "excerpt": "## Indexing\n\nBy default, pgvector performs exact nearest neighbor search, which provides perfect recall.\n\nYou can add an index to use approximate nearest neighbor search, which trades some recall for speed. Unlike typical indexes, you will see different results for queries after adding an approximate index.\n\nSupported index types are:\n\n- [HNSW](#hnsw) - added in 0.5.0\n- [IVFFlat](#ivfflat)\n\n## HNSW",
+      "dimensions": [
+        "效果",
+        "维护"
+      ],
+      "limitations": [
+        "固定版本短片段；不是全文阅读，也不是性能测试。"
+      ],
+      "extraction_mode": "deterministic_annotated_passage"
+    }
+  ],
+  "uncovered_dimensions": [
+    "权限",
+    "成本"
+  ],
+  "failures": [
+    {
+      "tool": "internal_snapshot",
+      "call_id": "internal-5f356e29",
+      "status": "error",
+      "error": "controlled_read_failure",
+      "retry_count": 0,
+      "controlled": true,
+      "mode": "snapshot"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "offline_reference_artifacts",
+  "generated_at": "2026-11-25T07:15:00.655348+00:00",
+  "not_live_llm": true,
+  "results": [
+    {
+      "name": "l01-complete",
+      "passed": true
+    },
+    {
+      "name": "l01-missing",
+      "passed": true
+    },
+    {
+      "name": "l01-changed",
+      "passed": true
+    },
+    {
+      "name": "l02-normal",
+      "passed": true
+    },
+    {
+      "name": "l02-empty",
+      "passed": true
+    },
+    {
+      "name": "l02-error",
+      "passed": true
+    },
+    {
+      "name": "l02-partial",
+      "passed": true
+    },
+    {
+      "name": "l03-report",
+      "passed": true
+    },
+    {
+      "name": "l04-normal",
+      "status": "completed"
+    },
+    {
+      "name": "l04-budget",
+      "status": "stopped"
+    },
+    {
+      "name": "l04-timeout",
+      "status": "stopped"
+    }
+  ],
+  "note": "这些是本脚本实际运行产物，供现场失败时使用；不是 DeerFlow 真机回放。"
+}

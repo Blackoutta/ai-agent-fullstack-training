@@ -1,0 +1,50 @@
+{
+  "comparable": true,
+  "mismatches": [],
+  "before_run": "course-f60bfc3a89334175aa8404382fe88bb8",
+  "after_run": "course-4ef8a02a1f36434496e4087545e54259",
+  "skill_changed": true,
+  "before_evaluation": {
+    "status": "completed",
+    "hard_checks_passed": true,
+    "errors": [],
+    "structural_score": 9,
+    "max_structural_score": 9,
+    "score_meaning": "三个主张各有条件、理由、证据三项结构；不是语义正确率或模型评分。",
+    "human_review": "pending",
+    "semantic_score": null
+  },
+  "after_evaluation": {
+    "status": "completed",
+    "hard_checks_passed": true,
+    "errors": [],
+    "structural_score": 9,
+    "max_structural_score": 9,
+    "score_meaning": "三个主张各有条件、理由、证据三项结构；不是语义正确率或模型评分。",
+    "human_review": "pending",
+    "semantic_score": null
+  },
+  "elapsed_seconds": [
+    0.011516583035700023,
+    0.011185333947651088
+  ],
+  "usage": [
+    {
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "provider_calls": 0,
+      "measurement": "not_applicable_no_llm_calls"
+    },
+    {
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "provider_calls": 0,
+      "measurement": "not_applicable_no_llm_calls"
+    }
+  ],
+  "decision": "待人工决定",
+  "rationale": "填写具体产物和证据。无改善可以回退；单案例不代表总体性能。",
+  "scope": "确定性离线回归只验证课程程序及 Skill 策略；不能作为 LLM A/B 质量结论。"
+}

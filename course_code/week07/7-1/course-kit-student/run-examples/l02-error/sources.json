@@ -1,0 +1,25 @@
+{
+  "mode": "snapshot",
+  "status": "error",
+  "sources": [],
+  "tool_calls": [
+    {
+      "tool": "public_snapshot",
+      "call_id": "public-7fa056d8",
+      "status": "error",
+      "error": "controlled_read_failure",
+      "retry_count": 0,
+      "controlled": true,
+      "mode": "snapshot"
+    },
+    {
+      "tool": "internal_snapshot",
+      "call_id": "internal-b91ae948",
+      "status": "error",
+      "error": "controlled_read_failure",
+      "retry_count": 0,
+      "controlled": true,
+      "mode": "snapshot"
+    }
+  ]
+}

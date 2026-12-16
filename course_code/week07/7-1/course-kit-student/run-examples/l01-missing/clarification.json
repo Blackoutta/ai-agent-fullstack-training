@@ -1,0 +1,11 @@
+{
+  "status": "needs_clarification",
+  "questions": [
+    "请确认 candidates，该条件会改变研究范围。",
+    "请确认 scenario，该条件会改变研究范围。",
+    "请确认 cutoff，该条件会改变研究范围。"
+  ],
+  "assumptions": [
+    "报告长度暂定为教学短报告。"
+  ]
+}

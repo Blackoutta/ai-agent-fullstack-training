@@ -1,0 +1,9 @@
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.634120+00:00", "event": "run_started", "mode": "offline", "scenario": "normal"}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.634859+00:00", "event": "plan_completed", "status": "ready", "dimension_count": 5}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.635853+00:00", "event": "tool_result", "tool": "public_snapshot", "call_id": "public-761d3d44", "status": "ok", "error": null, "retry_count": 0, "controlled": false, "mode": "snapshot", "count": 4}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.636167+00:00", "event": "tool_result", "tool": "internal_snapshot", "call_id": "internal-5c750183", "status": "ok", "error": null, "retry_count": 0, "controlled": false, "mode": "snapshot", "count": 2}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.637111+00:00", "event": "extraction_completed", "task_count": 6, "findings": 7, "failures": 0, "engine": "bounded_python_workers_not_llm_subagents"}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.637794+00:00", "event": "claims_loaded", "origin": "learner_evidence_matrix", "claim_count": 3}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.640375+00:00", "event": "reports_generated", "formats": ["Markdown", "HTML"], "result_hash": "da58555d505c3662296d9693eb946dc7b8aa147e2675cfddf4d0d3a7c8d1c7fe"}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.642939+00:00", "event": "evaluated", "status": "completed"}
+{"run_id": "course-4ef8a02a1f36434496e4087545e54259", "at": "2026-11-25T07:15:00.643390+00:00", "event": "run_finished", "status": "completed", "stop_reason": null}

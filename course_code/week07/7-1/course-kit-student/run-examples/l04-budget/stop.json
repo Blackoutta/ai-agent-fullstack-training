@@ -1,0 +1,13 @@
+{
+  "reason": "controlled_budget",
+  "stage": "after_plan_before_tools",
+  "controlled": true,
+  "observed": 100,
+  "limit": 80,
+  "not_completed": [
+    "collect",
+    "extract",
+    "claims",
+    "report"
+  ]
+}

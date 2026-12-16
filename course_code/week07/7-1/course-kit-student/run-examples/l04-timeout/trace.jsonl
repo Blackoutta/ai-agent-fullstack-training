@@ -1,0 +1,4 @@
+{"run_id": "course-5652c6280bcf49e49e77568b161b00f1", "at": "2026-11-25T07:15:00.630388+00:00", "event": "run_started", "mode": "offline", "scenario": "timeout"}
+{"run_id": "course-5652c6280bcf49e49e77568b161b00f1", "at": "2026-11-25T07:15:00.631046+00:00", "event": "plan_completed", "status": "ready", "dimension_count": 5}
+{"run_id": "course-5652c6280bcf49e49e77568b161b00f1", "at": "2026-11-25T07:15:00.631223+00:00", "event": "controlled_constraint", "kind": "timeout", "observed": 5, "limit": 2, "controlled": true, "real_provider_usage": false}
+{"run_id": "course-5652c6280bcf49e49e77568b161b00f1", "at": "2026-11-25T07:15:00.631711+00:00", "event": "run_finished", "status": "stopped", "stop_reason": "controlled_timeout"}

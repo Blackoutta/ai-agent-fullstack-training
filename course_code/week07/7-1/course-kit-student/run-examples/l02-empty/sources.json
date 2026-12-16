@@ -1,0 +1,25 @@
+{
+  "mode": "snapshot",
+  "status": "empty",
+  "sources": [],
+  "tool_calls": [
+    {
+      "tool": "public_snapshot",
+      "call_id": "public-c360f30a",
+      "status": "empty",
+      "error": null,
+      "retry_count": 0,
+      "controlled": false,
+      "mode": "snapshot"
+    },
+    {
+      "tool": "internal_snapshot",
+      "call_id": "internal-d58da107",
+      "status": "empty",
+      "error": null,
+      "retry_count": 0,
+      "controlled": false,
+      "mode": "snapshot"
+    }
+  ]
+}

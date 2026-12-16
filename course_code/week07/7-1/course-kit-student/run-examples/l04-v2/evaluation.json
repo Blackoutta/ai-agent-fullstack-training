@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "hard_checks_passed": true,
+  "errors": [],
+  "structural_score": 9,
+  "max_structural_score": 9,
+  "score_meaning": "三个主张各有条件、理由、证据三项结构；不是语义正确率或模型评分。",
+  "human_review": "pending",
+  "semantic_score": null
+}

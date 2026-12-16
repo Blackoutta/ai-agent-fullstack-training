@@ -1,0 +1,17 @@
+{
+  "kit_version": "1.0.0",
+  "python_minimum": "3.10",
+  "dependencies_offline": [],
+  "source_assets_preserved": [
+    {
+      "name": "DeerFlow_深度研究_讲师教学操作手册.docx",
+      "sha256": "505a9dcc15e52c2db34afa4ac09cce7b685f76ad64fed67790480b474918648b"
+    },
+    {
+      "name": "DeerFlow_深度研究_学生操作手册.docx",
+      "sha256": "f0e15f8e6503c6e588e9106b1ddadd8f3704c91a5f821e3db27962c8ab4987ae"
+    }
+  ],
+  "ppt_slides": 72,
+  "ppt_notes": 72
+}

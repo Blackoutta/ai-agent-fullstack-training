@@ -1,0 +1,11 @@
+{
+  "case_id": "missing",
+  "question": "帮我选一个企业知识库 RAG 方案，写一份调研报告。",
+  "candidates": [],
+  "scenario": null,
+  "cutoff": null,
+  "local_priority": false,
+  "deliverables": [
+    "研究报告"
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"dimension":"效果","A":{"text":"没有统一业务效果数据","source_ids":[],"limitation":"需同一语料、检索和生成指标"},"B":{"text":"没有统一业务效果数据","source_ids":[],"limitation":"不能根据部署示例推断效果"},"C":{"text":"文档区分默认精确搜索与近似索引","source_ids":["src_03"],"limitation":"0.8.0 文档说明，不是 RAG 实测排名"}},
+  {"dimension":"部署","A":{"text":"README 展示 Python 内存原型入口","source_ids":["src_01"],"limitation":"0.5.20 示例，生产部署仍待核查"},"B":{"text":"README 展示本地 Docker 启动入口","source_ids":["src_02"],"limitation":"1.12.1 示例，生产参数仍待核查"},"C":{"text":"当前选取片段没有核验完整安装流程","source_ids":[],"limitation":"需阅读安装章节并实测环境"}},
+  {"dimension":"权限","A":{"text":"项目组隔离是否满足尚未验证","source_ids":["src_05"],"limitation":"合成材料仅定义业务需求"},"B":{"text":"项目组隔离是否满足尚未验证","source_ids":["src_05"],"limitation":"需求不是产品能力证据"},"C":{"text":"项目组隔离是否满足尚未验证","source_ids":["src_05"],"limitation":"需独立验证配置与访问边界"}},
+  {"dimension":"成本","A":{"text":"总成本未知","source_ids":["src_05"],"limitation":"缺硬件、负载、模型与运维口径"},"B":{"text":"总成本未知","source_ids":["src_05"],"limitation":"没有统一报价与用量数据"},"C":{"text":"总成本未知","source_ids":["src_05"],"limitation":"不能从开源或现有数据库推断最低成本"}},
+  {"dimension":"维护","A":{"text":"固定教学版本 0.5.20","source_ids":["src_01"],"limitation":"无升级成本或生产运维评估"},"B":{"text":"固定教学版本 1.12.1","source_ids":["src_02"],"limitation":"无升级成本或生产运维评估"},"C":{"text":"核对 0.7.4 与 0.8.0 的版本范围","source_ids":["src_03","src_04"],"limitation":"不能把旧版片段的缺项泛化到所有版本"}}
+]

@@ -1,0 +1,3 @@
+{"run_id": "course-13f43b9cc4234943b01e559d4f234983", "at": "2026-11-25T07:15:00.559144+00:00", "event": "run_started", "mode": "offline", "scenario": "normal"}
+{"run_id": "course-13f43b9cc4234943b01e559d4f234983", "at": "2026-11-25T07:15:00.560054+00:00", "event": "plan_completed", "status": "ready", "dimension_count": 5}
+{"run_id": "course-13f43b9cc4234943b01e559d4f234983", "at": "2026-11-25T07:15:00.560611+00:00", "event": "run_finished", "status": "completed", "stop_reason": null}

@@ -1,0 +1,10 @@
+{
+  "stage": "sources",
+  "passed": true,
+  "errors": [],
+  "human_review_required": [
+    "引用是否支持语义",
+    "冲突的适用条件",
+    "结论强度与业务取舍"
+  ]
+}

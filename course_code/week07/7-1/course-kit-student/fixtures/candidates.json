@@ -1,0 +1,6 @@
+{
+  "A": "Chroma 0.5.20",
+  "B": "Qdrant 1.12.1",
+  "C": "pgvector 0.8.0",
+  "historical_comparison": "pgvector 0.7.4"
+}

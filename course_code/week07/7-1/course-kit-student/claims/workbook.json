@@ -1,0 +1,26 @@
+[
+  {
+    "claim_id": "claim_01",
+    "text": "pgvector 0.8.0 默认执行精确最近邻搜索，也可以添加近似索引；这不是 RAG 业务效果排名。",
+    "status": "pending",
+    "conditions": "",
+    "rationale": "",
+    "evidence": []
+  },
+  {
+    "claim_id": "claim_02",
+    "text": "“pgvector 所有版本都不支持迭代索引扫描”的旧观点不能沿用；0.8.0 文档提供该能力及扫描限制。",
+    "status": "pending",
+    "conditions": "",
+    "rationale": "",
+    "evidence": []
+  },
+  {
+    "claim_id": "claim_03",
+    "text": "目前不能判断 A、B、C 哪种方案总成本最低。",
+    "status": "pending",
+    "conditions": "",
+    "rationale": "",
+    "evidence": []
+  }
+]

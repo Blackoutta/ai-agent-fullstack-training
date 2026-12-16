@@ -1,0 +1,78 @@
+{
+  "src_01": [
+    {
+      "locator": "src_01:L32-L43",
+      "excerpt": "The core API is only 4 functions (run our [💡 Google Colab](https://colab.research.google.com/drive/1QEzFyqnoFxq7LUGyP1vzR4iLt9PpCDXv?usp=sharing) or [Replit template](https://replit.com/@swyx/BasicChromaStarter?v=1)):\n\n```python\nimport chromadb\n# setup Chroma in-memory, for easy prototyping. Can add persistence easily!\nclient = chromadb.Client()\n\n# Create collection. get_collection, get_or_create_collection, delete_collection also available!\ncollection = client.create_collection(\"all-my-documents\")\n\n# Add docs to the collection. Can also update and delete. Row-based API coming soon!\ncollection.add(",
+      "finding": "Chroma 固定版本 README 给出内存原型的 Python 示例；不据此推断生产权限或成本。",
+      "dimensions": [
+        "部署",
+        "维护"
+      ]
+    }
+  ],
+  "src_02": [
+    {
+      "locator": "src_02:L48-L61",
+      "excerpt": "client = QdrantClient(path=\"path/to/db\")  # Persists changes to disk, fast prototyping\n```\n\n### Client-Server\n\nTo experience the full power of Qdrant locally, run the container with this command:\n\n```bash\ndocker run -p 6333:6333 qdrant/qdrant\n```\n\nNow you can connect to this with any client, including Python:\n\n```python",
+      "finding": "Qdrant 固定版本 README 给出本地 Docker 运行入口；仍需独立验证生产配置。",
+      "dimensions": [
+        "部署",
+        "维护"
+      ]
+    }
+  ],
+  "src_03": [
+    {
+      "locator": "src_03:L203-L214",
+      "excerpt": "## Indexing\n\nBy default, pgvector performs exact nearest neighbor search, which provides perfect recall.\n\nYou can add an index to use approximate nearest neighbor search, which trades some recall for speed. Unlike typical indexes, you will see different results for queries after adding an approximate index.\n\nSupported index types are:\n\n- [HNSW](#hnsw)\n- [IVFFlat](#ivfflat)\n\n## HNSW",
+      "finding": "pgvector 0.8.0 文档区分默认精确搜索与近似索引，不等价于业务 RAG 效果评测。",
+      "dimensions": [
+        "效果",
+        "维护"
+      ]
+    },
+    {
+      "locator": "src_03:L480-L485",
+      "excerpt": "*Added in 0.8.0*\n\nWith approximate indexes, queries with filtering can return less results since filtering is applied *after* the index is scanned. Starting with 0.8.0, you can enable iterative index scans, which will automatically scan more of the index until enough results are found (or it reaches `hnsw.max_scan_tuples` or `ivfflat.max_probes`).\n\nIterative scans can use strict or relaxed ordering.\n",
+      "finding": "pgvector 文档说明从 0.8.0 起可启用 iterative index scans，并有停止限制。",
+      "dimensions": [
+        "效果",
+        "维护"
+      ]
+    }
+  ],
+  "src_04": [
+    {
+      "locator": "src_04:L197-L208",
+      "excerpt": "## Indexing\n\nBy default, pgvector performs exact nearest neighbor search, which provides perfect recall.\n\nYou can add an index to use approximate nearest neighbor search, which trades some recall for speed. Unlike typical indexes, you will see different results for queries after adding an approximate index.\n\nSupported index types are:\n\n- [HNSW](#hnsw) - added in 0.5.0\n- [IVFFlat](#ivfflat)\n\n## HNSW",
+      "finding": "pgvector 0.7.4 的索引章节作为历史版本对照；片段未提及某功能不能证明不存在。",
+      "dimensions": [
+        "效果",
+        "维护"
+      ]
+    }
+  ],
+  "src_05": [
+    {
+      "locator": "src_05:L3-L7",
+      "excerpt": "业务场景：内部研发知识检索。候选 A=Chroma 0.5.20，B=Qdrant 1.12.1，C=pgvector 0.8.0；这些仅是固定教学版本。\n部署条件：优先使用受控本地环境。权限需求：区分项目组，禁止跨项目读取；具体产品是否满足仍需独立验证。\n质量要求：报告应覆盖效果、部署、权限、成本、维护五个维度；保留版本、条件和证据不足。\n成本缺口：未提供统一硬件、数据量、并发、模型费用或运维工时，因此不能据此计算或比较总成本。\n资料范围：四份公开 README 快照，加本需求说明和旧版评估备忘。未做任何产品性能测试。",
+      "finding": "合成需求列出本地部署、项目组权限和总成本信息缺口；不是产品能力证据。",
+      "dimensions": [
+        "部署",
+        "权限",
+        "成本"
+      ]
+    }
+  ],
+  "src_06": [
+    {
+      "locator": "src_06:L3-L6",
+      "excerpt": "当时的范围：仅看过 pgvector 0.7.4 README 的部分片段，未阅读后续版本、发布记录或源码。\n待核验旧观点：“pgvector 不支持 iterative index scans，因此所有版本遇到过滤不足都只能手动调参。”\n核验任务：该观点带有跨版本泛化；请与 pgvector 0.8.0 原文对照。不能把本合成观点当成权威反证。\n记录限制：没有统一基准、实测延迟、召回率或成本记录。没有读取到某项说明，不等于证明产品没有该功能。",
+      "finding": "合成旧观点将部分旧版阅读泛化到所有版本，需要收窄并对照新版原文。",
+      "dimensions": [
+        "效果",
+        "维护"
+      ]
+    }
+  ]
+}
