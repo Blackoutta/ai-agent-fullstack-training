@@ -3,6 +3,8 @@ import time
 from collections.abc import Callable
 from typing import TypeVar
 
+from normalize_exception import ModelCallError, normalize_exception
+
 T = TypeVar("T")
 
 def call_with_retry(

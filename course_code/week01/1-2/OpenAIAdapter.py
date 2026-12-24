@@ -1,3 +1,11 @@
+import json
+from typing import Any
+
+from openai import OpenAI
+
+from modelAdapter import ModelAdapter, ModelCapabilities, ModelRequest, ModelResult
+
+
 class OpenAIResponsesAdapter(ModelAdapter):
     name = "openai-responses"
     capabilities = ModelCapabilities(

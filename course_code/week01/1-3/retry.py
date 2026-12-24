@@ -2,6 +2,8 @@ import asyncio
 import random
 from collections.abc import AsyncIterator, Callable
 
+from app import ModelStreamEvent
+
 
 class RetryableStreamError(Exception):
     pass

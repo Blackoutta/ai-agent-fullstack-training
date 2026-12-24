@@ -1,3 +1,9 @@
+import pytest
+
+from StrictUndefined import render_prompt
+from typeRender import PromptContext
+
+
 def test_render_contains_runtime_boundaries(sample_context: PromptContext):
     prompt, fingerprint = render_prompt(sample_context)
 

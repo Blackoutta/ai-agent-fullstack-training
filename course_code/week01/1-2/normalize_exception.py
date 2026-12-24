@@ -11,6 +11,8 @@ from openai import (
 )
 from pydantic import ValidationError
 
+from jsonmode import AgentAction
+
 ErrorCode = Literal[
     "authentication",
     "invalid_request",
