@@ -1,0 +1,10 @@
+{
+  "exercise_id": "2e7aa294-b721-4261-8e38-a97622b65c45",
+  "execution_mode": "offline_rule_replay",
+  "observed_at": "2026-12-03T09:12:25.254622+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "case": "complete",
+  "skill_sha256": "48197b8dceb374b4e6ad8aaeabe6bb13f63062aed70b974b356b648b9998a27d",
+  "input_digest": "e66923e8b584055ef1149a2d67da9a6c4f7837e810822833ee92bb5dc9eaf318"
+}

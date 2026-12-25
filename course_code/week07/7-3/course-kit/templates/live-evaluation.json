@@ -1,0 +1,17 @@
+{
+  "case_id": null,
+  "execution_mode": "live",
+  "input_digest": null,
+  "base_sha": null,
+  "model_config": null,
+  "tools": [],
+  "skill_version": null,
+  "run_id": null,
+  "duration_seconds": null,
+  "token_usage": null,
+  "output_ref": null,
+  "missed_items": [],
+  "false_positives": [],
+  "evidence_refs": [],
+  "decision": null
+}

@@ -1,0 +1,16 @@
+diff --git a/docker/docker-compose.yaml b/docker/docker-compose.yaml
+--- a/docker/docker-compose.yaml
++++ b/docker/docker-compose.yaml
+@@ -158,6 +158,12 @@ services:
+       - ${DEER_FLOW_EXTENSIONS_CONFIG_PATH}:/app/backend/extensions_config.json
+       - ../skills:/app/skills:ro
+       - ${DEER_FLOW_HOME}:/app/backend/.deer-flow
++      - type: bind
++        source: "${HOME:?HOME is required}/.config/deer-flow/github-app.pem"
++        target: /run/secrets/github-app.pem
++        read_only: true
++        bind:
++          create_host_path: false
+       # DooD: the host Docker socket is NOT mounted by default. It is added only
+       # for aio (pure-DooD) sandbox mode via the opt-in docker-compose.dood.yaml
+       # overlay (appended by scripts/deploy.sh). See backend/docs/CONFIGURATION.md

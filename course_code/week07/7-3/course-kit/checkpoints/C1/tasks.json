@@ -1,0 +1,96 @@
+[
+  {
+    "task_id": "T1",
+    "title": "需求确认",
+    "owner": "product",
+    "depends_on": [],
+    "requirement_version": 1,
+    "input_refs": [
+      "requirement.json"
+    ],
+    "output_refs": [
+      "requirement.json"
+    ],
+    "done_when": "关键未决问题关闭"
+  },
+  {
+    "task_id": "T2",
+    "title": "影响分析",
+    "owner": "architect",
+    "depends_on": [
+      "T1"
+    ],
+    "requirement_version": 1,
+    "input_refs": [
+      "requirement.json"
+    ],
+    "output_refs": [
+      "design.json"
+    ],
+    "done_when": "输入和 AC 一致"
+  },
+  {
+    "task_id": "T3",
+    "title": "受限实现",
+    "owner": "developer",
+    "depends_on": [
+      "T2"
+    ],
+    "requirement_version": 1,
+    "input_refs": [
+      "requirement.json"
+    ],
+    "output_refs": [
+      "changes.patch"
+    ],
+    "done_when": "范围内差异可检查"
+  },
+  {
+    "task_id": "T4",
+    "title": "独立审查",
+    "owner": "architect",
+    "depends_on": [
+      "T3"
+    ],
+    "requirement_version": 1,
+    "input_refs": [
+      "requirement.json"
+    ],
+    "output_refs": [
+      "review.json"
+    ],
+    "done_when": "意见有处置"
+  },
+  {
+    "task_id": "T5",
+    "title": "执行测试",
+    "owner": "qa",
+    "depends_on": [
+      "T4"
+    ],
+    "requirement_version": 1,
+    "input_refs": [
+      "requirement.json"
+    ],
+    "output_refs": [
+      "tests.json"
+    ],
+    "done_when": "AC 与回归通过"
+  },
+  {
+    "task_id": "T6",
+    "title": "交付",
+    "owner": "developer",
+    "depends_on": [
+      "T5"
+    ],
+    "requirement_version": 1,
+    "input_refs": [
+      "requirement.json"
+    ],
+    "output_refs": [
+      "delivery.json"
+    ],
+    "done_when": "当前版本 CI 已核对"
+  }
+]

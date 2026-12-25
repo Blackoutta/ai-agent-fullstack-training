@@ -1,0 +1,30 @@
+{
+  "case_id": "missing",
+  "version": 1,
+  "allowed_values": null,
+  "constraints": [
+    "保留分页",
+    "保留排序",
+    "保留租户权限",
+    "不新增界面",
+    "不做无关重构"
+  ],
+  "acceptance": [
+    {
+      "id": "AC1",
+      "request": "GET /tickets",
+      "expected": "保持既有分页、排序、权限和总数"
+    },
+    {
+      "id": "AC2",
+      "request": "GET /tickets?priority=<合法值>",
+      "expected": "目标存在、非目标排除；先筛选后分页"
+    },
+    {
+      "id": "AC3",
+      "request": "GET /tickets?priority=other",
+      "expected": "HTTP 400 且 error.code=INVALID_PRIORITY"
+    }
+  ],
+  "provenance": "synthetic_training_requirement"
+}

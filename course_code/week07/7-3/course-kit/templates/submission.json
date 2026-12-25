@@ -1,0 +1,10 @@
+{
+  "student_id": null,
+  "lesson": null,
+  "minutes_used": 30,
+  "execution_mode": null,
+  "input_refs": [],
+  "artifact_refs": [],
+  "criteria_results": [],
+  "open_items": []
+}

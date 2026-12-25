@@ -1,0 +1,22 @@
+[
+  {
+    "ac": "AC1",
+    "test": "tests/test_baseline.py",
+    "assertion": "原行为不变"
+  },
+  {
+    "ac": "AC2",
+    "test": "tests/test_acceptance.py",
+    "assertion": "目标存在且非目标排除",
+    "allowed_values": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  {
+    "ac": "AC3",
+    "test": "tests/test_acceptance.py",
+    "assertion": "400 + INVALID_PRIORITY"
+  }
+]

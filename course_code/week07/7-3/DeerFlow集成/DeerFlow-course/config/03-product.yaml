@@ -1,0 +1,12 @@
+# 仅合并到 product 的 config.yaml。替换仓库、App slug 和 GitHub 登录名。
+github:
+  bot_login: course-factory-bot
+  bindings:
+    - repo: training/ticket-api
+      triggers:
+        issue_comment:
+          actions: [created]
+          require_mention: true
+          allow_authors: [course-student]
+          allow_authors_bypass_mention: false
+          allow_author_associations: []

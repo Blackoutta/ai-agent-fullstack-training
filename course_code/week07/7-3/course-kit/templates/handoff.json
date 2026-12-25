@@ -1,0 +1,10 @@
+{
+  "handoff_id": null,
+  "from_role": "product",
+  "to_role": "architect",
+  "requirement_id": "REQ-01",
+  "requirement_version": 1,
+  "artifact_refs": [],
+  "open_questions": [],
+  "status": "blocked"
+}

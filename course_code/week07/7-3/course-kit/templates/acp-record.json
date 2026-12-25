@@ -1,0 +1,15 @@
+{
+  "execution_mode": null,
+  "agent": null,
+  "launcher_version": null,
+  "model_config": null,
+  "workspace": null,
+  "base_sha": null,
+  "source_digest": null,
+  "prompt_ref": null,
+  "output_ref": null,
+  "test_ref": null,
+  "run_id": null,
+  "error_category": null,
+  "open_items": []
+}

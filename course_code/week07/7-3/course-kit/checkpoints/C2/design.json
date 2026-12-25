@@ -1,0 +1,21 @@
+{
+  "execution_mode": "provided_reference",
+  "requirement_version": 1,
+  "files": [
+    "app/tickets.py",
+    "tests/test_acceptance.py"
+  ],
+  "order": [
+    "权限过滤",
+    "参数校验",
+    "priority 过滤",
+    "排序",
+    "总数和分页"
+  ],
+  "risks": [
+    "筛选后分页",
+    "非法值错误码",
+    "租户隔离"
+  ],
+  "not_agent_output": true
+}

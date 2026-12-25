@@ -1,0 +1,9 @@
+# 合并到部署配置，实际启动器须课前验证并固定版本
+acp_agents:
+  mcode:
+    command: mcode
+    args: ["acp"]
+    description: Coding tasks in the course ticket API repository
+    timeout_seconds: 1800
+    auto_approve_permissions: false
+# false 取消协议权限请求，不构成全局沙箱；写入权限按隔离环境和实际 Agent 能力设置

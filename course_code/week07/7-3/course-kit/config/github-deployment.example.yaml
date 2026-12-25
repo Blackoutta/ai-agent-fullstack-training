@@ -1,0 +1,5 @@
+# 合并到部署 config.yaml，不是完整文件
+channels:
+  github:
+    enabled: true
+    default_mention_login: course-factory-bot

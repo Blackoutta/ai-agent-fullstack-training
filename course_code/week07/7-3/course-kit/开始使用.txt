@@ -1,0 +1,5 @@
+解压后进入 course-kit。
+先阅读 README.md，再按 docs/STUDENT_LABS.md 完成四次练习。
+Python 3.10+，离线练习无第三方依赖。
+首条命令：python3 course.py doctor
+学生版含练习和参考起点

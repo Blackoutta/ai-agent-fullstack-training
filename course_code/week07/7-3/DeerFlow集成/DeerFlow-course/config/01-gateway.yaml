@@ -1,0 +1,7 @@
+# 仅限可信且已认证的管理入口。合并到部署 config.yaml，保留其他设置。
+agents_api:
+  enabled: true
+channels:
+  github:
+    enabled: true
+    default_mention_login: course-factory-bot

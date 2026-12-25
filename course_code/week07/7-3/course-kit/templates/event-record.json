@@ -1,0 +1,14 @@
+{
+  "execution_mode": null,
+  "comment_url": null,
+  "delivery_id": null,
+  "event": null,
+  "action": null,
+  "effective_mention": null,
+  "filter_reason": null,
+  "fired_agents": [],
+  "thread_id": null,
+  "run_id": null,
+  "artifact_refs": [],
+  "observed_at": null
+}

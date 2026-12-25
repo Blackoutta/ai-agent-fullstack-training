@@ -1,0 +1,6 @@
+# 教学故意漏测样例，不导入测试集
+def test_high():
+    status, result = list_tickets({"priority": "high"}, "acme")
+    assert status == 200
+    assert any(item["priority"] == "high" for item in result["items"])
+# 缺少非 high 排除断言：未过滤实现也可能通过

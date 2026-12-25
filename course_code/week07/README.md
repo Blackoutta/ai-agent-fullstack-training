@@ -1,6 +1,6 @@
 # Week 07
 
-> 本周课件已整理到 `course_materials/week07/`；深度调研四课的配套代码位于 `course_code/week07/7-2/course-kit-student/`。本页按课件与教学包内容整理课程索引与要点。
+> 本周课件已整理到 `course_materials/week07/`；深度调研四课的配套代码位于 `course_code/week07/7-2/course-kit-student/`，软件工厂四课的配套代码与接入配置位于 `course_code/week07/7-3/`。本页按课件与教学包内容整理课程索引与要点。
 
 | 小节 | 主题 | 主要内容 |
 | --- | --- | --- |
@@ -28,9 +28,19 @@
 - `skill/SKILL.md`、`adapters/mapping.py`、`claims/workbook.json` 分别是四课的学生修改区；`fixtures/` 保存公开快照与教学合成材料，`answers/` 与 `run-examples/` 保存参考结果，`tests/` 为包级检查，`docs/` 提供实验指南、字段约定与可选 DeerFlow 真机接入说明。
 - 常用验证：`python3 course.py doctor`、`python3 -m unittest discover -s tests -v`。离线模式只验证字段、来源关联、失败处理、报告一致性和课程策略，不把 Python 工作线程称为子 Agent，也不证明模型质量。
 
+## 7-3 软件工厂教学包
+
+- `7-3/course-kit/`：SoftwareFactory 实验包，对应 7-3 软件工厂四课（架构与需求建模、多角色 Agent 与 GitHub Channel 接入、ACP 编码集成与开发质量控制、PR 交付与 CI 验证及持续评估）。要求 Python 3.10+，入口 `course.py` 提供 `doctor`、`test`、`plan`、`check-plan` 等命令；贯穿案例是在已有工单 API 增加 `priority` 筛选，经历需求、交接、实现、审查、测试与 PR 交付。
+- `app/` 与 `tests/`：可运行工单 API 及基线/验收测试；`skills/`、`roles/` 为学员编辑区；`fixtures/`、`templates/` 提供固定样例与填写模板；`checkpoints/C1–C3/` 为下一课的参考起点；`docs/` 含 `STUDENT_LABS.md`（四次 30 分钟作业）、`LIVE_INTEGRATION.md`（真实 DeerFlow、GitHub Channel、ACP 接入）与 `SCHEMAS.md`（产物字段与执行模式）。
+- 离线模式只验证固定样例、字段规则和课程策略，不调用模型，也不代表真实 DeerFlow、GitHub 或 ACP 联调；`demo-acme` 等仅为公开教学凭据，不是生产认证。
+- `7-3/DeerFlow集成/`：DeerFlow 接入 GitHub Channel 与 ACP 的示例配置与操作指南，均为占位值、不含真实凭据。按 `DeerFlow-course/README.md` 逐项合并：`config/01-gateway.yaml`（Gateway 与 `agents_api`）、`02-github-app.json`（GitHub MCP 频道）、`03-product.yaml`（product 角色配置）、`04-acp.yaml`（ACP 部署级配置）、`gateway.env.example`（环境变量占位）；`agents/` 提供 product、architect、developer、qa 四个角色 JSON，`course-requirement-analysis.skill` 为课程技能包；另附 `DeerFlow_GitHub_ACP_配置指南.md`、`DeerFlow_DooD_ACP_接入说明.md`、`deerflow-github-webhook.py`、`deerflow-github-app-pem.patch` 与 `DeerFlow_GitHub_ACP_示例配置.zip`。
+- 使用前核对部署版本与路径，账号、App、仓库名与文件路径需要替换；不要整包导入配置，也不要把填好凭据的文件放回仓库。
+
 ## 目录说明
 
 - `course_materials/week07/`：`1-1` 至 `1-8` 八份 DeerFlow 企业级 Agent 平台架构解析课件，覆盖请求生命周期、Agent 工厂与工具、中间件与上下文、沙箱、子 Agent 与 Skills、检查点恢复、插件扩展和评估体系。
 - `course_materials/week07/2-X_深度调研/`：`2-1` 至 `2-4` 四份 60 分钟深度调研专题课件，按“研究任务与 Skill → 多源资料与任务编排 → 交叉验证与报告 → 运行成本与评估迭代”递进。
 - `course_code/week07/7-2/course-kit-student/`：深度调研四课的离线教学代码包，覆盖研究计划、资料映射、证据矩阵、报告检查、运行预算与 A/B 评估。
-- `1-1` 至 `1-8` 的架构解析课件未附配套源码；`7-2` 教学包服务于 2-X 深度调研四课，不应与 DeerFlow 架构课件混为同一套实现。
+- `course_code/week07/7-3/course-kit/`：软件工厂四课的离线教学包，覆盖工单 API、需求建模、多角色交接、审查测试与 PR 交付记录。
+- `course_code/week07/7-3/DeerFlow集成/`：DeerFlow 接入 GitHub Channel 与 ACP 的示例角色、配置与接入说明。
+- `1-1` 至 `1-8` 的架构解析课件未附配套源码；`7-2` 教学包服务于 2-X 深度调研四课，`7-3` 教学包服务于软件工厂四课，不应与 DeerFlow 架构课件混为同一套实现。

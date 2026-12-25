@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "github-app": {
+      "enabled": true,
+      "type": "stdio",
+      "command": "/usr/local/bin/github-mcp-server",
+      "args": [
+        "stdio",
+        "--read-only",
+        "--tools=issue_read,pull_request_read,get_file_contents"
+      ],
+      "env": {
+        "GITHUB_APP_ID": "$GITHUB_APP_ID",
+        "GITHUB_APP_INSTALLATION_ID": "$GITHUB_APP_INSTALLATION_ID",
+        "GITHUB_APP_PRIVATE_KEY_PATH": "/run/secrets/github-app.pem"
+      }
+    }
+  }
+}

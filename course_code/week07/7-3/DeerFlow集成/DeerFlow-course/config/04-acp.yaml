@@ -1,0 +1,8 @@
+# 仅合并到隔离的开发环境 config.yaml，先安装启动器并登录。
+acp_agents:
+  mcode:
+    command: mcode
+    args: ["acp"]
+    description: Coding tasks in the course ticket API repository
+    timeout_seconds: 1800
+    auto_approve_permissions: false

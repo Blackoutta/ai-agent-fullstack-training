@@ -1,0 +1,9 @@
+{
+  "event_id": "COURSE-allowed",
+  "repo": "training/ticket-api",
+  "event": "issue_comment",
+  "action": "created",
+  "author": "course-student",
+  "body": "@course-factory-bot 处理 REQ-01",
+  "provenance": "synthetic_course_event_not_webhook_payload"
+}

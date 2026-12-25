@@ -1,0 +1,22 @@
+{
+  "role": "product",
+  "repo": "training/ticket-api",
+  "mention": "course-factory-bot",
+  "tools": [
+    "repo.read",
+    "repo.write",
+    "artifact.write"
+  ],
+  "require_mention": true,
+  "allow_authors": [
+    "course-student"
+  ],
+  "allow_authors_bypass_mention": true,
+  "allow_author_associations": [],
+  "output_fields": [
+    "requirement_id",
+    "requirement_version",
+    "artifact_refs",
+    "open_questions"
+  ]
+}

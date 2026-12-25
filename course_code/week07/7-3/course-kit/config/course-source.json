@@ -1,0 +1,37 @@
+{
+  "source_commit": "da72cebebc898691c150e426098b8978cdbaca82",
+  "source_verified_on": "2026-12-03",
+  "sources": {
+    "G1": {
+      "title": "GitHub Channel 绑定 分发 授权和回写",
+      "path": "backend/docs/GITHUB_AGENTS.md",
+      "url": "https://github.com/bytedance/deer-flow/blob/da72cebebc898691c150e426098b8978cdbaca82/backend/docs/GITHUB_AGENTS.md"
+    },
+    "G2": {
+      "title": "GitHub 事件触发和作者授权",
+      "path": "backend/app/gateway/github/triggers.py",
+      "url": "https://github.com/bytedance/deer-flow/blob/da72cebebc898691c150e426098b8978cdbaca82/backend/app/gateway/github/triggers.py"
+    },
+    "A1": {
+      "title": "ACP 配置和运行环境",
+      "path": "docs/guide/configuration.md",
+      "url": "https://github.com/bytedance/deer-flow/blob/da72cebebc898691c150e426098b8978cdbaca82/docs/guide/configuration.md"
+    },
+    "A2": {
+      "title": "ACP 工具入口和调用生命周期",
+      "path": "backend/packages/harness/deerflow/tools/builtins/invoke_acp_agent_tool.py",
+      "url": "https://github.com/bytedance/deer-flow/blob/da72cebebc898691c150e426098b8978cdbaca82/backend/packages/harness/deerflow/tools/builtins/invoke_acp_agent_tool.py"
+    },
+    "W1": {
+      "title": "GitHub Actions 工作流触发与 PR 测试版本",
+      "path": "GitHub 官方文档",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request"
+    },
+    "W2": {
+      "title": "GitHub 检查状态与结论字段",
+      "path": "GitHub 官方文档",
+      "url": "https://docs.github.com/en/rest/checks/runs#get-a-check-run"
+    }
+  },
+  "course_helpers": "原创课程工程，非 DeerFlow 内置实现"
+}

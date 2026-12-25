@@ -1,0 +1,13 @@
+# 合并到目标自定义 Agent 的 config.yaml
+# 不是 roles/product.json；后者只供离线练习解释器读取
+github:
+  bot_login: course-factory-bot
+  bindings:
+    - repo: YOUR_ORG/YOUR_TRAINING_REPO
+      triggers:
+        issue_comment:
+          actions: [created]
+          require_mention: true
+          allow_authors: [YOUR_TRAINING_LOGIN]
+          allow_authors_bypass_mention: false
+          allow_author_associations: []

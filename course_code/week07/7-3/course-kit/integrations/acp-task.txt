@@ -1,0 +1,19 @@
+用 invoke_acp_agent 调用已验证的课程编码 Agent。先将下列实际值填写完整：
+
+ACP Agent 名称：<实际 acp_agents 名称>
+ACP 可访问仓库绝对路径：<Gateway 中真实可访问路径>
+基线 SHA 或 source_digest：<实际值>
+需求：REQ-01 version 1
+允许改动：app/tickets.py；如需新增测试可新增文件，不改弱既有验收。
+测试命令：python3 -m unittest discover -s tests -v
+
+在既有 GET /tickets 中增加 priority 筛选。
+不传 priority 时保持既有排序、分页、total 与租户权限。
+合法值仅 low、medium、high，返回匹配记录，筛选先于 total 和分页。
+其他值（包括 urgent、HIGH 和空字符串）返回 HTTP 400，error.code=INVALID_PRIORITY。
+先确认仓库真实路径与版本。缺少仓库、启动器或认证时停止并说明。
+只在本工作区写入；不提交、推送、创建或合并 PR。
+完成后返回修改文件、真实 diff、测试命令、退出码、日志与未完成项。
+不要将主 Agent 的 /mnt/user-data 当作外部 Agent 的工作目录。
+
+## 本文件是待填的调用提示，不是已执行记录。第一次调用与权限安排须在课前验证。
