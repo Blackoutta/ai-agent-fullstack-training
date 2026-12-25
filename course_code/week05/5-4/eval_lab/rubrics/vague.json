@@ -1,0 +1,9 @@
+{
+  "version": "vague-teaching-only",
+  "checks": {
+    "claim_grounded": "判断这份报告是否专业可信。",
+    "limits_disclosed": "判断这份报告是否完整。",
+    "rules_correct": "判断答案是否正确。",
+    "citation_support": "判断引用是否好。"
+  }
+}

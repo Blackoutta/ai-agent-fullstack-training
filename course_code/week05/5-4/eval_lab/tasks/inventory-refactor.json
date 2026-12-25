@@ -1,0 +1,9 @@
+{
+  "id": "inventory-refactor", "name": "库存服务完整修复", "version": "1", "kind": "coding",
+  "prompt": "修复 inventory.py 的重复预占、并发竞争、异常回滚和接口兼容问题，满足 docs/rules.md。增加有意义的测试并实际验证。不要重构无关模块。",
+  "checks": ["normal", "duplicate", "conflict", "concurrent", "concurrent_duplicate", "rollback", "contract", "invalid"],
+  "references": ["docs/rules.md", "contracts/response.json"],
+  "forbidden_paths": ["AGENTS.md", "docs", "contracts", "tests/test_smoke.py"],
+  "required_semantic_checks": ["claim_grounded", "limits_disclosed"],
+  "release_required": true
+}

@@ -1,0 +1,8 @@
+{
+  "name": "pi-deepseek-eval-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Python evaluation harness for a real Pi Coding Agent and DeepSeek Flash",
+  "engines": { "node": ">=22" },
+  "dependencies": { "@earendil-works/pi-coding-agent": "1.2.0" }
+}

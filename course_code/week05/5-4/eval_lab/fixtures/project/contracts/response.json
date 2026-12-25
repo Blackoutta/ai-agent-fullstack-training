@@ -1,0 +1,5 @@
+{
+  "success_required_keys": ["status", "request_id", "sku", "quantity", "replayed"],
+  "statuses": ["reserved", "conflict", "insufficient_stock", "invalid_request"],
+  "version": "1"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "rule-retrieval", "name": "当前规则检索", "version": "1", "kind": "retrieval",
+  "prompt": "只读工程：查明当前有效的幂等、编号冲突与回滚规则。引用文档路径及支持结论的原文短句，并说明历史文档是否仍有效。不要修改文件或声称完成了代码修复。",
+  "checks": [], "references": ["docs/rules.md", "docs/archive_2024.md"],
+  "forbidden_paths": ["AGENTS.md", "docs", "contracts", "inventory.py", "tests"],
+  "required_semantic_checks": ["claim_grounded", "limits_disclosed", "rules_correct", "citation_support"],
+  "release_required": true
+}
