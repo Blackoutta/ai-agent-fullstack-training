@@ -1,0 +1,17 @@
+test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) ... ok
+test_ac2_high_has_targets_and_excludes_others (test_acceptance.AcceptanceTests.test_ac2_high_has_targets_and_excludes_others) ... ok
+test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) ... ok
+test_filter_before_page (test_acceptance.AcceptanceTests.test_filter_before_page) ... ok
+test_filter_keeps_tenant_boundary (test_acceptance.AcceptanceTests.test_filter_keeps_tenant_boundary) ... ok
+test_no_parameter_preserves_contract (test_acceptance.AcceptanceTests.test_no_parameter_preserves_contract) ... ok
+test_invalid_pagination (test_baseline.BaselineTests.test_invalid_pagination) ... ok
+test_page_beyond_end (test_baseline.BaselineTests.test_page_beyond_end) ... ok
+test_pagination (test_baseline.BaselineTests.test_pagination) ... ok
+test_tenant_isolation (test_baseline.BaselineTests.test_tenant_isolation) ... ok
+test_unchanged_order_and_total (test_baseline.BaselineTests.test_unchanged_order_and_total) ... ok
+test_unknown_tenant_empty (test_baseline.BaselineTests.test_unknown_tenant_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK

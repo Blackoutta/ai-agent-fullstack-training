@@ -1,0 +1,19 @@
+{
+  "exercise_id": "a82877fd-c2e4-4198-807f-18ef355d95c5",
+  "execution_mode": "offline_contract_check",
+  "observed_at": "2026-12-12T07:18:56.670694+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "handoff_id": "7eb1c3a6-3914-4edf-b832-ed2bc0ea3a59",
+  "from_role": "product",
+  "to_role": "architect",
+  "requirement_id": "REQ-01",
+  "requirement_version": 1,
+  "artifact_refs": [
+    "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/plan-complete/requirement.json",
+    "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/plan-complete/tasks.json",
+    "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/plan-complete/acceptance-map.json"
+  ],
+  "status": "ready",
+  "errors": []
+}

@@ -1,0 +1,27 @@
+{
+  "requirement_id": "REQ-01",
+  "task_id": "T6",
+  "execution_mode": "replay",
+  "run_id": null,
+  "base_sha": null,
+  "commit_sha": null,
+  "source_digest": null,
+  "pr_url": null,
+  "pr_head_sha": null,
+  "observed_pr_head_sha": null,
+  "tested_sha": null,
+  "tested_sha_relation": null,
+  "checkout_log_ref": null,
+  "ci_status": null,
+  "ci_conclusion": null,
+  "required_checks": [
+    "quality"
+  ],
+  "checks": [],
+  "review_ref": null,
+  "local_test_ref": null,
+  "observed_at": null,
+  "open_items": [
+    "尚未执行真实 GitHub 和 CI 联调，等待课前环境配置"
+  ]
+}

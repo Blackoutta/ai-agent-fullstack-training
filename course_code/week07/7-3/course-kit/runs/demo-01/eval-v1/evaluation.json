@@ -1,0 +1,20 @@
+{
+  "exercise_id": "18192e20-9f43-4c8e-97fe-2fa4c475195c",
+  "execution_mode": "offline_rule_replay",
+  "observed_at": "2026-12-12T07:18:57.153380+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "case_id": "negative-assertion-gap",
+  "input_digest": "176b78d023276863548839083590e0e8573dccde991f0f274f37fcc05e614dd2",
+  "base_id": "ticket-api-C0",
+  "model_config": null,
+  "tools": [],
+  "skill_rules": {
+    "require_negative_assertion": false
+  },
+  "skill_digest": "22b85a0706341f55df7c9072a74fdeb6246fb986eab79982762e8cc813d88aa3",
+  "findings": [],
+  "missed_expected": true,
+  "false_positives": 0,
+  "semantic_generalization": false
+}

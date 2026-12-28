@@ -1,0 +1,22 @@
+{
+  "exercise_id": "a4c2d9ff-feb1-44a9-bf1d-17bc947e76ab",
+  "execution_mode": "offline_event_replay",
+  "observed_at": "2026-12-12T07:18:56.669745+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "event_id": "COURSE-missing-mention",
+  "event": {
+    "event_id": "COURSE-missing-mention",
+    "repo": "training/ticket-api",
+    "event": "issue_comment",
+    "action": "created",
+    "author": "course-student",
+    "body": "处理 REQ-01",
+    "provenance": "synthetic_course_event_not_webhook_payload"
+  },
+  "role_digest": "3bc9f3dd450e77a6f61d4ff3142165edfb2a920428875a080b789f5b80fded15",
+  "accepted": false,
+  "reason": "missing_mention",
+  "agent_name": "course-product",
+  "deerflow_run_created": false
+}

@@ -1,0 +1,27 @@
+{
+  "exercise_id": "4f0eb0ed-23ab-4707-a789-f5fb58844728",
+  "execution_mode": "offline_rule_replay",
+  "observed_at": "2026-12-12T07:18:57.153739+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "case_id": "negative-assertion-gap",
+  "input_digest": "176b78d023276863548839083590e0e8573dccde991f0f274f37fcc05e614dd2",
+  "base_id": "ticket-api-C0",
+  "model_config": null,
+  "tools": [],
+  "skill_rules": {
+    "require_negative_assertion": true
+  },
+  "skill_digest": "84d2eb6efc100e3675b0b2eaca249d2f46ed18e7b02f86f759e59480a74fbfe9",
+  "findings": [
+    {
+      "rule": "NEGATIVE_ASSERTION",
+      "file": "fixtures/review-input.py.txt",
+      "line": 5,
+      "reason": "此课程标注样例缺少非目标排除断言"
+    }
+  ],
+  "missed_expected": false,
+  "false_positives": 0,
+  "semantic_generalization": false
+}

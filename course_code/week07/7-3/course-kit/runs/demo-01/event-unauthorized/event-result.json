@@ -1,0 +1,22 @@
+{
+  "exercise_id": "ea5d9ac8-2321-4916-90d7-82a09d4212b7",
+  "execution_mode": "offline_event_replay",
+  "observed_at": "2026-12-12T07:18:56.670007+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "event_id": "COURSE-unauthorized",
+  "event": {
+    "event_id": "COURSE-unauthorized",
+    "repo": "training/ticket-api",
+    "event": "issue_comment",
+    "action": "created",
+    "author": "untrusted-user",
+    "body": "@course-factory-bot 处理 REQ-01",
+    "provenance": "synthetic_course_event_not_webhook_payload"
+  },
+  "role_digest": "3bc9f3dd450e77a6f61d4ff3142165edfb2a920428875a080b789f5b80fded15",
+  "accepted": false,
+  "reason": "unauthorized_author",
+  "agent_name": "course-product",
+  "deerflow_run_created": false
+}

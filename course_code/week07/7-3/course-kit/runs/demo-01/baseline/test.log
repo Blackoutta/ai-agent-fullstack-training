@@ -1,0 +1,11 @@
+test_invalid_pagination (test_baseline.BaselineTests.test_invalid_pagination) ... ok
+test_page_beyond_end (test_baseline.BaselineTests.test_page_beyond_end) ... ok
+test_pagination (test_baseline.BaselineTests.test_pagination) ... ok
+test_tenant_isolation (test_baseline.BaselineTests.test_tenant_isolation) ... ok
+test_unchanged_order_and_total (test_baseline.BaselineTests.test_unchanged_order_and_total) ... ok
+test_unknown_tenant_empty (test_baseline.BaselineTests.test_unknown_tenant_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

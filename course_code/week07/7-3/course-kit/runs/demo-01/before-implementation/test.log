@@ -1,0 +1,149 @@
+test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) ... 
+  test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) (value='low') ... FAIL
+  test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) (value='medium') ... FAIL
+  test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) (value='high') ... FAIL
+test_ac2_high_has_targets_and_excludes_others (test_acceptance.AcceptanceTests.test_ac2_high_has_targets_and_excludes_others) ... FAIL
+test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) ... 
+  test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='other') ... FAIL
+  test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='urgent') ... FAIL
+  test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='HIGH') ... FAIL
+  test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='') ... FAIL
+test_filter_before_page (test_acceptance.AcceptanceTests.test_filter_before_page) ... FAIL
+test_filter_keeps_tenant_boundary (test_acceptance.AcceptanceTests.test_filter_keeps_tenant_boundary) ... FAIL
+test_no_parameter_preserves_contract (test_acceptance.AcceptanceTests.test_no_parameter_preserves_contract) ... ok
+
+======================================================================
+FAIL: test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) (value='low')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 19, in test_ac2_each_legal_value
+    self.assertEqual({x["id"] for x in r["items"]}, ids)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'T-103'
+'T-104'
+'T-102'
+
+======================================================================
+FAIL: test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) (value='medium')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 19, in test_ac2_each_legal_value
+    self.assertEqual({x["id"] for x in r["items"]}, ids)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'T-101'
+'T-104'
+'T-102'
+
+======================================================================
+FAIL: test_ac2_each_legal_value (test_acceptance.AcceptanceTests.test_ac2_each_legal_value) (value='high')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 19, in test_ac2_each_legal_value
+    self.assertEqual({x["id"] for x in r["items"]}, ids)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'T-101'
+'T-103'
+
+======================================================================
+FAIL: test_ac2_high_has_targets_and_excludes_others (test_acceptance.AcceptanceTests.test_ac2_high_has_targets_and_excludes_others)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 10, in test_ac2_high_has_targets_and_excludes_others
+    self.assertEqual([x["id"] for x in r["items"]], ["T-104", "T-102"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['T-104', 'T-103', 'T-102', 'T-101'] != ['T-104', 'T-102']
+
+First differing element 1:
+'T-103'
+'T-102'
+
+First list contains 2 additional elements.
+First extra element 2:
+'T-102'
+
+- ['T-104', 'T-103', 'T-102', 'T-101']
++ ['T-104', 'T-102']
+
+======================================================================
+FAIL: test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='other')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 32, in test_ac3_invalid_priority
+    self.assertEqual(status, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='urgent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 32, in test_ac3_invalid_priority
+    self.assertEqual(status, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='HIGH')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 32, in test_ac3_invalid_priority
+    self.assertEqual(status, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_ac3_invalid_priority (test_acceptance.AcceptanceTests.test_ac3_invalid_priority) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 32, in test_ac3_invalid_priority
+    self.assertEqual(status, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_filter_before_page (test_acceptance.AcceptanceTests.test_filter_before_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 25, in test_filter_before_page
+    self.assertEqual([x["id"] for x in second["items"]], ["T-102"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['T-103'] != ['T-102']
+
+First differing element 0:
+'T-103'
+'T-102'
+
+- ['T-103']
+?       ^
+
++ ['T-102']
+?       ^
+
+
+======================================================================
+FAIL: test_filter_keeps_tenant_boundary (test_acceptance.AcceptanceTests.test_filter_keeps_tenant_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project/tests/test_acceptance.py", line 37, in test_filter_keeps_tenant_boundary
+    self.assertEqual([x["id"] for x in r["items"]], ["T-201"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['T-202', 'T-201'] != ['T-201']
+
+First differing element 0:
+'T-202'
+'T-201'
+
+First list contains 1 additional elements.
+First extra element 1:
+'T-201'
+
+- ['T-202', 'T-201']
++ ['T-201']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=10)

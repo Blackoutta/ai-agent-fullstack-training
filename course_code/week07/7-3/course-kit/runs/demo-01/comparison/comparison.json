@@ -1,0 +1,16 @@
+{
+  "exercise_id": "bc0ba291-5a2d-40f8-ae7f-7b28879bd589",
+  "execution_mode": "offline_comparison",
+  "observed_at": "2026-12-12T07:18:57.154012+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "comparable": true,
+  "different_conditions": [],
+  "changed_rules": [
+    "require_negative_assertion"
+  ],
+  "v1_missed": true,
+  "v2_missed": false,
+  "decision": "保留本规则并扩充样本",
+  "scope": "标注样例上的确定性规则检查，不代表模型改进或整体提效"
+}

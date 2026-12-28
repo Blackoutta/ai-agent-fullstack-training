@@ -1,0 +1,30 @@
+{
+  "execution_mode": "offline_rehearsal",
+  "local_reference_tests": 12,
+  "before_implementation_expected_failure": true,
+  "fixed_case_rule_comparison": {
+    "exercise_id": "bc0ba291-5a2d-40f8-ae7f-7b28879bd589",
+    "execution_mode": "offline_comparison",
+    "observed_at": "2026-12-12T07:18:57.154012+00:00",
+    "run_id": null,
+    "token_usage": null,
+    "comparable": true,
+    "different_conditions": [],
+    "changed_rules": [
+      "require_negative_assertion"
+    ],
+    "v1_missed": true,
+    "v2_missed": false,
+    "decision": "保留本规则并扩充样本",
+    "scope": "标注样例上的确定性规则检查，不代表模型改进或整体提效"
+  },
+  "deerflow_live_verified": false,
+  "acp_live_verified": false,
+  "github_live_verified": false,
+  "delivery": {
+    "record_complete": true,
+    "errors": [],
+    "delivery_passed": false,
+    "scope": "字段和版本关联检查；原始引用、质量与权限仍需人工验证"
+  }
+}

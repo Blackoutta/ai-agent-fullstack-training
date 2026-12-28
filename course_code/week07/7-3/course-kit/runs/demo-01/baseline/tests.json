@@ -1,0 +1,51 @@
+{
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "exercise_id": "35b3646f-d954-4dd5-9c4d-f5209ffca590",
+  "execution_mode": "local_python_tests",
+  "observed_at": "2026-12-12T07:18:56.854493+00:00",
+  "run_id": null,
+  "token_usage": null,
+  "command": [
+    "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/.venv/bin/python3",
+    "-X",
+    "pycache_prefix=/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/baseline/_pycache",
+    "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/coursekit/test_runner.py",
+    "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project",
+    "baseline",
+    "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/baseline/unittest.json"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.163,
+  "version": {
+    "project": "/Users/jiangning/Library/Mobile Documents/com~apple~CloudDocs/AI/极客时间/AI-全栈工程师/SoftwareFactory/course-kit/runs/rehearsal-01/project",
+    "base_sha": null,
+    "source_digest": "fb83975b04ba80ecc65700a748ac23dbe7de96f2c3f77b2db552bd74a9ae52f5",
+    "files": {
+      "app/__init__.py": "2f041c43e8fe7855899139e095900645a3cf1accad1ff1484e122d2f61747577",
+      "app/server.py": "5490faad2881a28aa6321fa70ae6452d6c2fb4c12e11afb7d20778b2ce4d750f",
+      "app/tickets.py": "310a260bd0365ff260fabcf6a2051f0db1801ffc4cfb2ac363d07024b3b9842f",
+      "tests/test_acceptance.py": "8f4e1ffea8e5a71cc2b8a1d936679420edff42fac449b22f49e789e134c4a3d8",
+      "tests/test_baseline.py": "9d40b3181bf3ab976723c35622bcb542c6248885b1cec504e6b121a0e406a7de",
+      "fixtures/cases/change.json": "e2cda80c5bcafeb30aab7a2ba68f111df64b527eaec4b0b438ba905f062eb28d",
+      "fixtures/cases/complete.json": "d30b2e9576d7221071eb81fc00336caad6bc8598e88e3d0bf5be351e8fb0f8bb",
+      "fixtures/cases/missing.json": "42c9ca3f47033f7aec78a66c939de08e2ccf2a930f45bcefa967e643eed5e51f",
+      "fixtures/github/allowed.json": "8ab2d62fdc0355d2369b9e3d3debc17329ce291e60e9448b7f53f4426a0fbbde",
+      "fixtures/github/missing-mention.json": "5066af1206da0c2ae684092d1cda584b3d4248dc32add0df4dba2cb4d6a7367a",
+      "fixtures/github/unauthorized.json": "029058f33d283793ce7bf46febc1539c44eb0d279446082387daad55cf373941",
+      "fixtures/review-input.py.txt": "095a3d3f20f42fd189ef1dd38c46b2a5a749869c30b74a8c25af0f763f6fcd0c",
+      "fixtures/review-sample.json": "eac1cea00e27670b03d8bb1ab3af4c4c80306d392867f051d6b8dfd3bf730ba6",
+      "fixtures/tickets.json": "bffb9173a06ed44f7373a0956da16410f8c29072927b30d493cf81c83b166584"
+    }
+  },
+  "unchanged_during_test": true,
+  "suite": "baseline",
+  "project_origin": {
+    "stage": "C2",
+    "provenance": "provided_reference_start",
+    "not_student_achievement": true
+  }
+}

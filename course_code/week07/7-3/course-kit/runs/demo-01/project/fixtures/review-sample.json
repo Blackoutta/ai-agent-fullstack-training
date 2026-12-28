@@ -1,0 +1,8 @@
+{
+  "case_id": "negative-assertion-gap",
+  "file": "fixtures/review-input.py.txt",
+  "line": 5,
+  "has_negative_assertion": false,
+  "expected_finding": "NEGATIVE_ASSERTION",
+  "provenance": "instructor_annotated_synthetic_case"
+}

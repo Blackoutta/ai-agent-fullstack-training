@@ -1,0 +1,15 @@
+name: Course ticket API
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record checked-out version
+        run: git rev-parse HEAD
+      - name: Baseline and acceptance
+        run: python3 -m unittest discover -s tests -v
