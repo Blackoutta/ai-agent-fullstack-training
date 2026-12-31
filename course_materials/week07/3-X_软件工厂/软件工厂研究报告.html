@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件工厂 · Software Factory — 2026 研究简报</title>
+<meta name="description" content="软件工厂（Software Factory）研究简报：从 1968 年的隐喻到 2026 年的产品，真正的瓶颈是验证而非生成。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f2e7;
+  --paper-deep:#efe7d5;
+  --paper-edge:#e6dcc6;
+  --ink:#16130e;
+  --ink-soft:#3b3529;
+  --muted:#7b705d;
+  --amber:#b06a0d;
+  --amber-mid:#d18f2b;
+  --amber-soft:#e8b55e;
+  --amber-bg:#fbf1da;
+  --teal:#1f4b42;
+  --teal-bg:#e8efe9;
+  --line:rgba(22,19,14,.14);
+  --line-strong:rgba(22,19,14,.28);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.9;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(900px 520px at 78% -10%, rgba(201,138,44,.13), transparent 70%),
+    radial-gradient(700px 500px at -10% 60%, rgba(31,75,66,.06), transparent 70%);
+}
+
+::selection{background:var(--amber-soft);color:var(--ink)}
+
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(31,75,66,.35);transition:border-color .2s,color .2s}
+a:hover{color:var(--amber);border-color:var(--amber)}
+
+/* ---------- reading progress ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:transparent}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--amber-soft))}
+
+/* ---------- sidebar toc ---------- */
+.toc{
+  position:fixed;
+  left:26px;
+  top:50%;
+  transform:translateY(-50%);
+  width:184px;
+  z-index:50;
+  font-size:12.5px;
+  line-height:1.5;
+}
+.toc-title{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  color:var(--muted);
+  margin-bottom:14px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{
+  display:flex;gap:9px;
+  padding:5px 0;
+  border:0;
+  color:var(--muted);
+  transition:color .2s,transform .2s;
+}
+.toc a:hover{color:var(--ink)}
+.toc a .n{
+  font-family:var(--mono);
+  font-size:10px;
+  opacity:.65;
+  padding-top:2px;
+}
+.toc a.active{color:var(--amber);font-weight:500}
+.toc a.active .n{opacity:1}
+
+/* ---------- layout ---------- */
+.wrap{max-width:800px;margin:0 auto;padding:0 26px 110px;position:relative;z-index:1}
+
+/* ---------- hero ---------- */
+.hero{
+  max-width:1080px;
+  margin:0 auto;
+  padding:84px 30px 40px;
+  position:relative;
+  z-index:1;
+}
+.hero-top{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.22em;
+  color:var(--muted);
+  padding-bottom:22px;
+  border-bottom:1px solid var(--line-strong);
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(64px,11.5vw,150px);
+  line-height:.98;
+  letter-spacing:.04em;
+  margin:44px 0 0;
+}
+.hero h1 .h1-accent{color:var(--amber);position:relative}
+.hero-sub{
+  font-family:var(--serif);
+  font-size:clamp(17px,2.1vw,24px);
+  font-weight:400;
+  color:var(--ink-soft);
+  margin:26px 0 0;
+  max-width:640px;
+  line-height:1.65;
+}
+.thesis{
+  margin-top:44px;
+  max-width:720px;
+  background:linear-gradient(180deg,var(--amber-bg),rgba(251,241,218,.4));
+  border:1px solid rgba(176,106,13,.28);
+  border-left:4px solid var(--amber);
+  padding:26px 30px 24px;
+  position:relative;
+}
+.thesis-label{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.2em;
+  color:var(--amber);
+  margin-bottom:10px;
+}
+.thesis p{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(15.5px,1.7vw,18.5px);
+  line-height:1.85;
+  color:var(--ink);
+}
+.thesis strong{color:var(--amber);font-weight:700;border-bottom:2px solid rgba(176,106,13,.35)}
+
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:44px;
+  margin-top:52px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.hero-meta div{display:flex;align-items:baseline;gap:9px}
+.hero-meta b{font-family:var(--serif);font-size:32px;font-weight:700;line-height:1}
+.hero-meta span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+
+/* ---------- sections ---------- */
+.section{
+  padding-top:76px;
+  scroll-margin-top:20px;
+}
+.sec-head{
+  display:flex;gap:20px;align-items:flex-start;
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+  margin-bottom:34px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  color:var(--amber);
+  padding-top:9px;
+  min-width:26px;
+}
+.sec-head h2{
+  font-family:var(--serif);
+  font-size:clamp(25px,3.4vw,37px);
+  font-weight:700;
+  line-height:1.3;
+  margin:0;
+  letter-spacing:.01em;
+}
+.sec-sub{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  color:var(--muted);
+  margin:8px 0 0;
+  text-transform:uppercase;
+}
+
+h3{
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:700;
+  margin:44px 0 14px;
+  line-height:1.5;
+}
+p{margin:0 0 18px}
+.lead{font-family:var(--serif);font-size:18.5px;line-height:1.85;color:var(--ink-soft)}
+
+/* ---------- quote ---------- */
+.quote{
+  margin:30px 0;
+  padding:24px 28px;
+  background:var(--amber-bg);
+  border-left:3px solid var(--amber);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.9;
+  color:var(--ink);
+}
+.quote .en{
+  display:block;
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.75;
+  color:var(--ink-soft);
+  letter-spacing:.005em;
+}
+.quote cite{
+  display:block;
+  margin-top:16px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-style:normal;
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+
+/* ---------- numbered findings ---------- */
+.findings{list-style:none;margin:28px 0;padding:0;counter-reset:f}
+.findings li{
+  position:relative;
+  padding:18px 0 18px 56px;
+  border-bottom:1px solid var(--line);
+  counter-increment:f;
+}
+.findings li::before{
+  content:counter(f,decimal-leading-zero);
+  position:absolute;left:0;top:17px;
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--amber);
+  letter-spacing:.05em;
+}
+.findings li strong{display:block;font-family:var(--serif);font-size:17px;margin-bottom:3px}
+
+/* ---------- tables ---------- */
+.table-wrap{
+  margin:26px 0 30px;
+  overflow-x:auto;
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--line-strong);
+}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;min-width:520px}
+th{
+  text-align:left;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.12em;
+  color:var(--muted);
+  padding:11px 14px 11px 0;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:500}
+td strong{color:var(--ink)}
+
+/* ---------- stat cards ---------- */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 30px}
+.stat{
+  background:var(--paper-deep);
+  border:1px solid var(--line);
+  padding:24px 24px 22px;
+  position:relative;
+}
+.stat::after{
+  content:"";
+  position:absolute;top:0;left:0;width:34px;height:3px;background:var(--amber);
+}
+.stat .label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:14px}
+.stat .figure{font-family:var(--serif);font-size:clamp(30px,4.4vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.stat .figure .arrow{font-family:var(--sans);font-size:.62em;color:var(--amber);padding:0 .12em;vertical-align:.08em}
+.stat .figure .to{color:var(--amber)}
+.stat .foot{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none;margin:30px 0;padding:0 0 0 26px;border-left:1px solid var(--line-strong)}
+.timeline li{position:relative;padding:0 0 26px 22px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{
+  content:"";position:absolute;left:-31px;top:9px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--amber);
+}
+.timeline .date{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);display:block;margin-bottom:5px}
+.timeline .who{font-family:var(--serif);font-weight:700;font-size:16.5px}
+.timeline p{margin:3px 0 0;font-size:14.5px;color:var(--ink-soft);line-height:1.75}
+
+/* ---------- pipeline diagram ---------- */
+.pipeline{
+  display:flex;
+  align-items:stretch;
+  flex-wrap:wrap;
+  gap:0;
+  margin:30px 0 10px;
+  padding:26px 22px;
+  background:var(--paper-deep);
+  border:1px solid var(--line);
+}
+.stage{
+  flex:1 1 100px;
+  min-width:96px;
+  padding:14px 12px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  text-align:center;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+}
+.stage .tag{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.stage strong{font-family:var(--serif);font-size:14.5px;line-height:1.4}
+.stage em{font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.45}
+.stage.gate{
+  background:var(--amber-bg);
+  border:1.5px solid var(--amber);
+  box-shadow:0 0 0 4px rgba(176,106,13,.09);
+}
+.stage.gate .tag{color:var(--amber)}
+.stage.gate strong{color:var(--amber);font-size:15.5px}
+.arrow{
+  flex:0 0 18px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--line-strong);
+  font-size:14px;
+  font-family:var(--mono);
+}
+.loopback{
+  margin:0 0 34px;
+  padding:10px 4px 0;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.08em;
+  color:var(--muted);
+  text-align:right;
+}
+.pipeline-note{
+  font-size:13px;color:var(--muted);
+  border-left:2px solid var(--line-strong);
+  padding-left:14px;
+  margin:0 0 28px;
+  line-height:1.7;
+}
+
+/* ---------- boundary cards ---------- */
+.boundaries{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0 26px}
+.boundary{
+  border:1px solid var(--line);
+  padding:20px 22px;
+  background:rgba(255,255,255,.28);
+}
+.boundary .bt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--amber);display:block;margin-bottom:7px}
+.boundary strong{font-family:var(--serif);font-size:16.5px;display:block;margin-bottom:5px}
+.boundary p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+
+.chain{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin:26px 0 30px;
+  font-family:var(--serif);
+  font-size:15px;
+}
+.chain span{
+  border:1px solid var(--line-strong);
+  padding:9px 16px;
+  background:var(--paper);
+}
+.chain span.hi{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chain .sep{font-family:var(--mono);color:var(--amber);border:0;padding:0;background:none}
+
+/* ---------- two-column consensus ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:28px 0}
+.split .col h3{margin-top:0;font-size:17px;letter-spacing:.02em}
+.split .col .tag{
+  display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  padding:3px 8px;margin-bottom:12px;
+}
+.split .col.cons .tag{background:var(--teal-bg);color:var(--teal)}
+.split .col.div .tag{background:var(--amber-bg);color:var(--amber)}
+.split ol{list-style:none;counter-reset:s;margin:0;padding:0}
+.split ol li{
+  counter-increment:s;
+  position:relative;
+  padding:0 0 14px 24px;
+  font-size:14px;
+  line-height:1.75;
+  color:var(--ink-soft);
+}
+.split ol li::before{
+  content:counter(s);
+  position:absolute;left:0;top:2px;
+  font-family:var(--mono);font-size:10.5px;color:var(--muted);
+}
+
+/* ---------- utility blocks ---------- */
+.bnum{
+  display:block;
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  color:var(--amber);margin-bottom:8px;
+}
+.chain .chain-node{display:inline-flex;align-items:baseline;gap:8px}
+.chain .chain-node em{
+  font-family:var(--mono);font-style:normal;font-size:10px;
+  letter-spacing:.1em;color:var(--muted);text-transform:uppercase;
+}
+.chain .chain-arrow{
+  font-family:var(--mono);color:var(--amber);
+  background:none;border:0;padding:0;
+}
+
+.metric-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin:30px 0 32px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+}
+.metric{padding:20px 20px 22px;border-left:1px solid var(--line)}
+.metric:first-child{border-left:0;padding-left:0}
+.metric strong{
+  display:block;font-family:var(--serif);font-weight:900;
+  font-size:30px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);
+}
+.metric span{display:block;margin-top:8px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.metric.amber strong{color:var(--amber)}
+.metric.amber{background:var(--amber-bg)}
+
+.mechs{counter-reset:m;list-style:none;margin:26px 0 30px;padding:0}
+.mechs li{
+  counter-increment:m;position:relative;
+  padding:16px 0 16px 54px;border-bottom:1px solid var(--line);
+}
+.mechs li::before{
+  content:"0" counter(m);position:absolute;left:0;top:16px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--amber);
+}
+.mechs li strong{display:block;font-family:var(--serif);font-size:16.5px;margin-bottom:4px}
+.mechs li p{margin:0;font-size:14px;line-height:1.75;color:var(--ink-soft)}
+
+.dim{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+
+.doubts{
+  list-style:none;margin:20px 0 26px;padding:0;
+  border-left:3px solid var(--amber);padding-left:22px;
+}
+.doubts li{font-size:14.5px;line-height:1.8;color:var(--ink-soft);padding:6px 0}
+.doubts li strong{color:var(--ink);font-family:var(--serif)}
+
+/* ---------- risk grid ---------- */
+.risks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 30px}
+.risk{border-top:2px solid var(--ink);padding:16px 0 6px}
+.risk .rk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--amber);display:block;margin-bottom:6px}
+.risk strong{font-family:var(--serif);font-size:16px;display:block;margin-bottom:4px}
+.risk p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+
+/* ---------- signals ---------- */
+.signals{list-style:none;margin:26px 0 30px;padding:0;counter-reset:sg}
+.signals li{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+  counter-increment:sg;
+}
+.signals li::before{
+  content:"0" counter(sg);
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--paper);
+  background:var(--ink);
+  min-width:30px;
+  height:24px;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:3px;
+  letter-spacing:.04em;
+}
+.signals li strong{display:block;font-family:var(--serif);font-size:16.5px;margin-bottom:2px}
+.signals li span{font-size:14px;color:var(--ink-soft);line-height:1.75}
+
+/* ---------- sources ---------- */
+.sources{list-style:none;margin:24px 0 0;padding:0;font-size:13.5px;line-height:1.7}
+.sources li{
+  padding:10px 0 10px 18px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  color:var(--ink-soft);
+}
+.sources li::before{
+  content:"";position:absolute;left:0;top:19px;width:6px;height:1px;background:var(--amber);
+}
+.sources .src-title{font-family:var(--serif);font-size:14px;color:var(--ink)}
+.sources .src-meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+
+/* ---------- big quote (judgment) ---------- */
+.judgment{
+  margin:28px 0 34px;
+  padding:34px 32px;
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+}
+.judgment::before{
+  content:"“";
+  position:absolute;top:-6px;left:18px;
+  font-family:var(--serif);
+  font-size:76px;
+  color:var(--amber-soft);
+  opacity:.55;
+  line-height:1;
+}
+.judgment p{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(17px,2.3vw,21px);
+  line-height:1.85;
+  padding-top:14px;
+}
+.judgment .jlabel{
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:var(--amber-soft);margin-bottom:12px;
+}
+
+/* ---------- footer ---------- */
+.footer{
+  max-width:800px;
+  margin:0 auto;
+  padding:40px 26px 70px;
+  border-top:1px solid var(--line-strong);
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.1em;
+  color:var(--muted);
+  position:relative;z-index:1;
+}
+.deerflow-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:5px 12px;
+  font-size:10px;
+  letter-spacing:.12em;
+  transition:all .25s;
+  text-decoration:none;
+}
+.deerflow-badge:hover{color:var(--amber);border-color:var(--amber);transform:translateY(-1px)}
+
+.footer-left{max-width:520px}
+.footer-kicker{
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--amber);
+  margin-bottom:10px;
+}
+.footer-note{
+  font-family:var(--sans);
+  font-size:12.5px;
+  letter-spacing:0;
+  line-height:1.8;
+  color:var(--muted);
+  margin:0;
+}
+
+/* ---------- back to top ---------- */
+.totop{
+  position:fixed;right:22px;bottom:22px;
+  width:38px;height:38px;
+  border:1px solid var(--line-strong);
+  background:var(--paper);
+  color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:14px;
+  cursor:pointer;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+  z-index:60;
+  border-radius:0;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-2px);border-color:var(--amber);color:var(--amber)}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){
+  .toc{display:none}
+}
+@media (max-width:720px){
+  body{font-size:15.5px;line-height:1.85}
+  .hero{padding:56px 22px 30px}
+  .hero-top{font-size:9px;letter-spacing:.14em}
+  .thesis{padding:20px 20px 18px;margin-top:30px}
+  .hero-meta{gap:26px;margin-top:38px}
+  .hero-meta b{font-size:25px}
+  .wrap{padding:0 22px 80px}
+  .section{padding-top:54px}
+  .sec-head{gap:12px}
+  .stat-grid,.boundaries,.risks,.split{grid-template-columns:1fr}
+  .pipeline{padding:18px 12px}
+  .stage{flex:1 1 140px}
+  .arrow{display:none}
+  .stage.gate{flex-basis:100%}
+  .quote{padding:18px 18px}
+  .judgment{padding:26px 22px 24px}
+  .footer{flex-direction:column;align-items:flex-start}
+  .totop{right:14px;bottom:14px}
+}
+@media print{
+  body::before,.toc,.progress,.totop{display:none}
+  body{background:#fff;font-size:11pt}
+  .section{page-break-inside:avoid;padding-top:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="bar"></span></div>
+
+<nav class="toc" aria-label="目录">
+  <div class="toc-title">CONTENTS</div>
+  <ol>
+    <li><a href="#s1"><span class="n">01</span>定义</a></li>
+    <li><a href="#s2"><span class="n">02</span>历史脉络</a></li>
+    <li><a href="#s3"><span class="n">03</span>2026 时间线</a></li>
+    <li><a href="#s4"><span class="n">04</span>核心架构</a></li>
+    <li><a href="#s5"><span class="n">05</span>自主等级</a></li>
+    <li><a href="#s6"><span class="n">06</span>安全治理</a></li>
+    <li><a href="#s7"><span class="n">07</span>验证瓶颈</a></li>
+    <li><a href="#s8"><span class="n">08</span>证据链</a></li>
+    <li><a href="#s9"><span class="n">09</span>共识与分歧</a></li>
+    <li><a href="#s10"><span class="n">10</span>风险问题</a></li>
+    <li><a href="#s11"><span class="n">11</span>判断与信号</a></li>
+    <li><a href="#s12"><span class="n">12</span>主要来源</a></li>
+  </ol>
+</nav>
+
+<header class="hero">
+  <div class="hero-top">
+    <span>RESEARCH BRIEF</span>
+    <span>SOFTWARE FACTORY · 2026.12</span>
+  </div>
+
+  <h1>软件<span class="h1-accent">工厂</span></h1>
+
+  <p class="hero-sub">当编码智能体变成一条流水线：从 1968 年的隐喻，到 2026 年的产品。</p>
+
+  <div class="thesis">
+    <span class="thesis-label">一句话结论</span>
+    <p>软件工厂不是“更聪明的编程助手”，而是一套由人类设计、由多个智能体循环并行运转、最终经“审查闸门”流入生产的组织系统。2026 年它已从隐喻变成可部署的产品，但真正的瓶颈不是模型能力、也不是生成速度，而是<strong>验证</strong>这道始终难以规模化、且随规模超线性膨胀的关卡。</p>
+  </div>
+
+  <div class="hero-meta">
+    <div><b>12</b><span>章节</span></div>
+    <div><b>13</b><span>主要来源</span></div>
+    <div><b>58</b><span>年历史谱系</span></div>
+    <div><b>1</b><span>个真瓶颈</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 01 ============ -->
+  <section id="s1" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <h2>什么是软件工厂：一个更准确的隐喻</h2>
+        <p class="sec-sub">Definition</p>
+      </div>
+    </div>
+
+    <p class="lead">“软件工厂”这个词很容易被误读成“AI 批量写代码”。它的准确含义要落到一个句子上——Addy Osmani（Anthropic，Claude Code 团队）在 2026 年 7 月给出的定义，目前被引用最多。</p>
+
+    <div class="quote">
+      “A software factory is many harnessed loops running at once, fed by a queue of work and drained through a review gate into production, with humans owning the whole thing from above. It is not a bigger agent; it is an org chart made of loops.”
+      <span class="en">软件工厂是许多被“驯化”（harnessed）的循环同时运行：由一个工作队列喂入，经过一道审查闸门流入生产，而人类从顶层拥有整套系统。它不是一个更大的智能体，而是一张由“循环”组成的组织架构图。</span>
+      <cite>— Addy Osmani, <em>Software Factories, Light and Dark</em>, 2026-07-20</cite>
+    </div>
+
+    <p>这句话里藏着三层关键含义，也是理解全篇的钥匙。</p>
+
+    <ol class="findings">
+      <li>
+        <strong>原子是“循环（loop）”，不是“代码块”。</strong>
+        单个智能体的一次生成是廉价、可批量、几乎零成本的；真正有价值的是“意图 → 构建 → 检查 → 审查 → 部署 → 监控信号回流”这条闭环。
+      </li>
+      <li>
+        <strong>工厂是“循环的规模化”。</strong>
+        工厂 = 同时跑很多个被约束、被监控、有停止条件的循环。单位工作从“单个 diff”上移到“循环、harness 与它们之间的流”。
+      </li>
+      <li>
+        <strong>人类并没有消失，只是“换岗”。</strong>
+        人类从“逐行写代码 / 逐条评审”转向“定义意图、设计检查、在闸门处拍板、从顶层看全局”。
+      </li>
+    </ol>
+
+    <p>因此，软件工厂和 Copilot / Cursor 这类“编辑器内的补全助手”是<strong>两个海拔</strong>的东西：后者是一个模型响应一个提示；前者横跨规划、实现、测试、部署、运维，由多个分工明确的智能体协作，人类只做“定目标 + 在闸门把关 + 发布决策”。</p>
+  </section>
+
+  <!-- ============ 02 ============ -->
+  <section id="s2" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <h2>历史脉络：这个词其实已经 58 岁了</h2>
+        <p class="sec-sub">Lineage · 1968 → 2026</p>
+      </div>
+    </div>
+
+    <p class="lead">“软件工厂”不是 2026 年的新词。它的谱系可以一直回溯到 1968 年，而且每一代“工厂”都在解决同一个问题：<strong>把软件生产从“手工作坊（craft / job-shop）”变成“标准化、过程可控的流水线”。</strong></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>年代</th><th>主体</th><th>“工厂”指什么</th><th>验证 / 质检在哪里</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1968</td><td>Bob Bemer<br>（通用电气）</td><td>最早在 IFIP 大会提出“software factory”：受计算机控制、带生产率与质量度量控制的编程环境</td><td>内置度量与控制</td></tr>
+          <tr><td>1969</td><td>日立 Software Works</td><td>全球首个专门软件工厂；东芝府中工厂（1977）、NEC、富士通随后跟进</td><td>过程标准化、缺陷度量</td></tr>
+          <tr><td>1991</td><td>Michael Cusumano<br>（MIT）</td><td>系统记录日本软件工厂，《Japan's Software Factories》</td><td>过程控制取代个人手艺</td></tr>
+          <tr><td>1980s–90s</td><td>微软</td><td>“同步-稳定化（synch-and-stabilize）”实践</td><td>每日构建、稳定化阶段</td></tr>
+          <tr><td>1990s–2000s</td><td>美国国防部（DoD）</td><td>面向重用的“软件工厂” / 软件生产线</td><td>架构与复用约束</td></tr>
+          <tr><td>2004</td><td>Jack Greenfield<br>&amp; Keith Short</td><td>《Software Factories》一书，主张“模式+模型+框架+工具”组装应用</td><td>模型驱动与约束</td></tr>
+          <tr><td><strong>2026</strong></td><td>Shapiro、StrongDM、Osmani、OpenAI、Factory、GitLab</td><td>多个智能体循环，由意图队列喂入、经闸门流入生产</td><td><strong>有争议</strong>：评审、测试、行为孪生、运行时检查</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>一个值得记下的历史数据锚点</h3>
+    <p>来自 Cusumano 对日立工厂的记载——半个世纪前的“工厂化”已经用数据证明：<strong>过程工程能把“延期”和“缺陷”压下一个数量级。</strong></p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="label">延期项目占比 · 日立软件工厂</span>
+        <div class="figure">72%<span class="arrow">→</span><span class="to">7%</span></div>
+        <div class="foot">1970 年 → 1974 年，约四年内下降约十倍</div>
+      </div>
+      <div class="stat">
+        <span class="label">现场缺陷指数（1978 = 100）</span>
+        <div class="figure">100<span class="arrow">→</span><span class="to">≈13</span></div>
+        <div class="foot">1978 年 → 1983–1985 年</div>
+      </div>
+    </div>
+
+    <p>而 2026 年这一轮 AI 软件工厂，本质是给这条老流水线换上了<strong>新的动力引擎</strong>——把“写代码的人”替换成“会跑循环的智能体”。</p>
+  </section>
+
+  <!-- ============ 03 ============ -->
+  <section id="s3" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <h2>2026 年：从隐喻到产品的一年</h2>
+        <p class="sec-sub">Timeline · Jan → Nov 2026</p>
+      </div>
+    </div>
+
+    <p class="lead">2026 年是这个词从“概念”集中变成“产品 / 标准”的一年，密集度非常高。</p>
+
+    <ol class="timeline">
+      <li>
+        <span class="date">2026-01-23</span>
+        <div class="who">Dan Shapiro（Glowforge CEO）</div>
+        <p>发表《The Five Levels: from Spicy Autocomplete to the Dark Factory》，用自动驾驶分级（SAE 0–5）给“AI 写代码的自主程度”分了六级，第 5 级叫“暗工厂（dark factory）”。</p>
+      </li>
+      <li>
+        <span class="date">2026-01-28</span>
+        <div class="who">Simon Willison</div>
+        <p>评论并普及了“dark factory”（无人读代码 / 无人写代码的系统）。</p>
+      </li>
+      <li>
+        <span class="date">2026-02-06</span>
+        <div class="who">Justin McCarthy（StrongDM 联合创始人 / CTO）</div>
+        <p>发布《Software Factories and the Agentic Moment》，并给出两条激进原则——“代码不由人写”“代码不由人审”。</p>
+      </li>
+      <li>
+        <span class="date">2026-03</span>
+        <div class="who">BCG Platinion</div>
+        <p>发布《The Agentic Software Factory》，报告 3–5 倍生产率提升。</p>
+      </li>
+      <li>
+        <span class="date">2026-07-20</span>
+        <div class="who">Addy Osmani</div>
+        <p>发表《Software Factories, Light and Dark》，给出“光工厂 vs 暗工厂”的分野，是迄今被引用最多的定义来源。</p>
+      </li>
+      <li>
+        <span class="date">2026-09-17</span>
+        <div class="who">Gartner</div>
+        <p>发布《Innovation Insight: AI Software Factories》，称其为 agentic 软件工程的“北极星（North Star）”交付系统。</p>
+      </li>
+      <li>
+        <span class="date">2026-10-06</span>
+        <div class="who">GitLab</div>
+        <p>发布“受治理的软件工厂（governed software factory）”，强调“意图到生产”的证据链。</p>
+      </li>
+      <li>
+        <span class="date">2026-10-13</span>
+        <div class="who">Agent Baseline 社区</div>
+        <p>发布《The Secure Software Factory: A Reference Architecture》草案 1.0（Docker、Tailscale、Snyk、Socket、Keycard、Tracebit、Barclays 等参与）。</p>
+      </li>
+      <li>
+        <span class="date">2026-10-16</span>
+        <div class="who">freee CAIO 横路隆</div>
+        <p>在“AI×開発組織 Summit 2026”谈大规模软件工厂实践。</p>
+      </li>
+      <li>
+        <span class="date">2026-11</span>
+        <div class="who">AI Engineer Code Summit（旧金山）</div>
+        <p>设多个软件工厂专题（含 Factory 创始人 Dex Horthy《12 Rules for a Software Factory That Doesn't Ship Slop》）。</p>
+      </li>
+    </ol>
+
+    <div class="quote">
+      上半年是“定义与叙事”（分级、原则、光暗之分），下半年是“架构与产品化”（参考架构、受治理工厂、商业平台）。
+      <cite>— 这条时间线的一句话概括</cite>
+    </div>
+  </section>
+
+  <!-- ============ 04 ============ -->
+  <section id="s4" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <h2>一台软件工厂长什么样</h2>
+        <p class="sec-sub">Architecture · 闭环流水线</p>
+      </div>
+    </div>
+
+    <p class="lead">抛开品牌和术语，所有 2026 年的软件工厂图纸在结构上高度一致：一条从意图走向生产、再把生产数据倒灌回意图的闭环。</p>
+
+    <div class="pipeline" role="figure" aria-label="软件工厂闭环流水线：意图与信号、工作队列、Harness 执行器、自动化检查、审查闸门、部署、生产监控、数据回流">
+      <div class="stage">
+        <span class="tag">INPUT</span>
+        <strong>意图 / 信号</strong>
+        <em>需求、缺陷、告警</em>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <span class="tag">QUEUE</span>
+        <strong>工作队列</strong>
+        <em>任务拆分与排队</em>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <span class="tag">HARNESS</span>
+        <strong>执行循环</strong>
+        <em>智能体 + 工具链</em>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <span class="tag">CHECKS</span>
+        <strong>自动化检查</strong>
+        <em>测试 · 扫描 · 构建</em>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage gate">
+        <span class="tag">HUMAN</span>
+        <strong>审查闸门</strong>
+        <em>唯一的判断环节</em>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <span class="tag">SHIP</span>
+        <strong>部署</strong>
+        <em>进入生产</em>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage">
+        <span class="tag">OBSERVE</span>
+        <strong>生产监控</strong>
+        <em>指标 · 事故 · 反馈</em>
+      </div>
+    </div>
+    <p class="loopback">↺ 数据回流：生产信号重新进入队列，形成闭环</p>
+
+    <p class="pipeline-note">图中除琥珀色的「审查闸门」外，每个方框都可以靠算力廉价地横向扩展。闸门不一样：它消耗的是人的注意力，而注意力不随 GPU 数量增长。</p>
+
+    <p>这张图解释了为什么“工厂”这个词是准确的，而不是修辞。传统工厂的核心资产是流水线与节拍；软件工厂的核心资产是<strong>队列、执行器和闸门</strong>——把不确定的创造性工作，拆成可并行、可检查、可回滚的标准工序。</p>
+
+    <p>也解释了它和 Copilot / Cursor 的根本差别：后者优化的是“人写代码”这一段，是单环节提效；前者是把整条产线重新布线，连“谁来写”这个前提都改掉了。</p>
+  </section>
+
+  <!-- ============ 05 ============ -->
+  <section id="s5" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div>
+        <h2>自主度的刻度：从手工到暗工厂</h2>
+        <p class="sec-sub">Autonomy Levels · L0 → L5</p>
+      </div>
+    </div>
+
+    <p class="lead">“AI 写代码”不是一件事，而是一条连续的刻度。2026 年出现三套互相咬合的刻度体系，用来回答同一个问题：<strong>人在哪一环还在场？</strong></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>等级</th><th>Shapiro（2026）</th><th>人的位置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>L0</td><td>手工编码</td><td>人写、人审、人负责</td></tr>
+          <tr><td>L1</td><td>补全式（spicy autocomplete）</td><td>逐行接受或拒绝</td></tr>
+          <tr><td>L2</td><td>会话式协作</td><td>人下达任务，人审结果</td></tr>
+          <tr><td>L3</td><td>监督式委派</td><td>人设定目标，抽查异常</td></tr>
+          <tr><td>L4</td><td>几乎无人值守</td><td>人只在闸门处签字</td></tr>
+          <tr><td>L5</td><td>暗工厂（dark factory）</td><td>人不读代码，也不写代码</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Shapiro 借用自动驾驶的 SAE 分级，把“暗工厂”放在最顶端：借鉴 FANUC 那类关灯仍能运转的工业产线，指一个无人读代码、无人写代码、仍在持续交付的软件系统。Simon Willison 随后做了普及，但补上了关键限定——<strong>“暗”描述的是灯，不是责任</strong>。</p>
+
+    <p>第二套刻度来自 Agent Baseline 的安全参考架构，按“编排方式”分三级：L1 人工编排、L2 固定工作流、L3 智能体自主编排。第三套是 Addy Osmani 的<strong>光工厂 / 暗工厂</strong>分野：光工厂里人保留强审查，暗工厂里人退出回路，两者之间的灰度由验证强度决定。</p>
+
+    <div class="quote">
+      自主度不是买来的，是<strong>挣来的</strong>：每多放开一级，必须多一层可自动执行的检查来兜底。
+      <cite>— 三套刻度体系的共同隐含结论</cite>
+    </div>
+  </section>
+
+  <!-- ============ 06 ============ -->
+  <section id="s6" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div>
+        <h2>四道边界，一条铁律</h2>
+        <p class="sec-sub">Security &amp; Governance · 谁有权按下“部署”</p>
+      </div>
+    </div>
+
+    <p class="lead">让智能体写代码，等于让一个会顺从任何提示的系统去碰生产环境。Agent Baseline 的《Secure Software Factory》参考架构（2026-10-13，草案 1.0）给出的答案很硬：<strong>智能体的“决策”必须与“执行权限”分离</strong>。</p>
+
+    <div class="judgment">
+      <span class="jlabel">THE IRON LAW</span>
+      <p>不能指望模型自己约束自己——模型会顺从任何提示，包括恶意提示。</p>
+    </div>
+
+    <p>于是需要四道<strong>相互独立</strong>的安全边界。独立是关键词：任何一道失守，其余三道仍然成立。</p>
+
+    <div class="boundaries">
+      <div class="boundary">
+        <span class="bnum">01</span>
+        <strong>沙箱</strong>
+        <p>智能体只能在隔离环境里运行，无法触碰宿主。</p>
+      </div>
+      <div class="boundary">
+        <span class="bnum">02</span>
+        <strong>网络</strong>
+        <p>出站访问受控，防止数据外泄，也防止与恶意 C2 通信。</p>
+      </div>
+      <div class="boundary">
+        <span class="bnum">03</span>
+        <strong>供应链</strong>
+        <p>引入的依赖必须校验：签名、来源、漏洞扫描。</p>
+      </div>
+      <div class="boundary">
+        <span class="bnum">04</span>
+        <strong>身份 / 访问</strong>
+        <p>最小权限身份，凭据不长驻，用完即弃。</p>
+      </div>
+    </div>
+
+    <p>与“三级编排成熟度”对应，安全模型也分三层。把信任从模型身上拿走，放回工程系统里，靠的就是这条链：</p>
+
+    <div class="chain">
+      <span class="chain-node">模型提出 <em>propose</em></span>
+      <span class="chain-arrow">→</span>
+      <span class="chain-node">策略引擎授权 <em>authorize</em></span>
+      <span class="chain-arrow">→</span>
+      <span class="chain-node">基础设施执行 <em>enforce</em></span>
+    </div>
+
+    <p>模型只能建议，不能自己批准；能批准的是策略，能执行的是基础设施。</p>
+
+    <p>GitLab 十月提出的“受治理工厂”从合规侧补上了另一半：<strong>从意图到生产的完整证据链</strong>——谁提的需求、哪个智能体改了哪几行、过了哪几道门、谁批的、何时上线，全部可审计。对金融、医疗这类受监管行业，这是把“黑盒”变成“白盒”的前提条件，而不只是加分项。</p>
+  </section>
+
+  <!-- ============ 07 ============ -->
+  <section id="s7" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <div>
+        <h2>真正的瓶颈：验证，而非生成</h2>
+        <p class="sec-sub">The Bottleneck · 唯一昂贵的盒子</p>
+      </div>
+    </div>
+
+    <p class="lead">这是本次研究最重要的一个发现，也和此前“个人助理智能体”研究里看到的现象完全同构：<strong>生成能力已经接近饱和，验证能力却在拖后腿。</strong></p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <strong>12% → 93.9%</strong>
+        <span>SWE-bench Verified 两年间的分数跃升，基准正在失效</span>
+      </div>
+      <div class="metric">
+        <strong>≈20%</strong>
+        <span>AI 建议的包名是“幻觉”出来的，且基准完全不测</span>
+      </div>
+      <div class="metric amber">
+        <strong>1 道</strong>
+        <span>整条产线上抗拒规模化的工序：人的判断</span>
+      </div>
+    </div>
+
+    <p>SWE-bench Verified 从 2024 年初约 <strong>12%</strong>（早期 SWE-agent），涨到 2026 年初顶级智能体的 <strong>50–55%</strong>，再到年中多家声称突破 90%（Claude Mythos 报 93.9%、GPT-5.3 Codex 报 85%）。这个基准正快速走向饱和，本身已经测不出差异。</p>
+
+    <p>但 SWE-bench 测的是<strong>孤立的单仓库修 bug</strong>，而不是“在几十个互联仓库、跨服务依赖、长时程任务里持续作业”。这正是 SWE-Lancer、SWE-Compass 等新基准要补的缺口。更尖锐的是供应链风险完全在基准之外：约 20% 的 AI 建议包名是幻觉，攻击者据此做 <strong>slopsquatting</strong>——抢注智能体反复幻觉的包名，等它被 install 时投毒。</p>
+
+    <h3>为什么验证会随规模恶化</h3>
+
+    <ol class="mechs">
+      <li>
+        <strong>验证需求超线性增长</strong>
+        <p>一次变更要验证四件事：功能对、没引入漏洞、没泄露上下文、没被恶意 issue 操纵。变更量越大、涉及面越广，需要人理解和判断的总量增长快于线性。</p>
+      </li>
+      <li>
+        <strong>审查闸门是注意力约束，不是算力约束</strong>
+        <p>算力可以堆，注意力不能。人的判断力与理解力是最稀缺、最不可复制的资源——Osmani 所说的“唯一昂贵且抗拒规模化的盒子”。</p>
+      </li>
+      <li>
+        <strong>“不用人写、也不用读”会带来认知缴械</strong>
+        <p>如果人停止阅读，就会停止理解系统；故障发生时，没有人能真正救场。</p>
+      </li>
+    </ol>
+
+    <div class="quote">
+      AI 软件工厂的短板不是“模型不够强”，而是<strong>“验证这道工序没跟上生成这道工序”</strong>。
+      <cite>— 与“助理智能体已跨过可用性、未跨过信任，瓶颈在工程”是同一件事</cite>
+    </div>
+  </section>
+
+  <!-- ============ 08 ============ -->
+  <section id="s8" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <div>
+        <h2>数字化的“新范式 vs 旧质疑”</h2>
+        <p class="sec-sub">Evidence · 每条都标了口径</p>
+      </div>
+    </div>
+
+    <p class="lead">把公开可查的数字排成一条证据链——但请先记住：<strong>多数是厂商或咨询机构自报，可信度不一。</strong></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>来源</th><th>口径</th><th>数字</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BCG Platinion <span class="dim">2026-03</span></td><td>客户试点生产率</td><td>3–5 倍；部分场景 50%+ 代码由智能体产出</td></tr>
+          <tr><td>OpenAI <span class="dim">内部工程</span></td><td>一个 3 人工程师团队</td><td>借助编码智能体实现约 10 倍于团队规模的产出</td></tr>
+          <tr><td>Spotify</td><td>AI 辅助代码占比</td><td>60–90% 的代码由 AI 辅助完成（自报）</td></tr>
+          <tr><td>Hitachi 软件工厂 <span class="dim">1970s</span></td><td>延期项目占比</td><td>72%（1970）→ 约 7%（1974）</td></tr>
+          <tr><td>Hitachi 软件工厂 <span class="dim">历史</span></td><td>现场缺陷指数（1978=100）</td><td>降至约 13（1983–1985）</td></tr>
+          <tr><td>GitLab</td><td>agentic 用户增长</td><td>同比约 200%（自报）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>冷水这一侧</h3>
+
+    <ul class="doubts">
+      <li><strong>基准饱和</strong>：SWE-bench Verified 从 12% 一路到 85–93.9%，已测不出差异，也不能代表多仓库、长时程生产。</li>
+      <li><strong>20% 包名幻觉</strong>：听起来合理但不存在，直接构成 slopsquatting 攻击面。</li>
+      <li><strong>供应链投毒真实发生</strong>（Firstsource 等已报告），完全在基准之外。</li>
+    </ul>
+
+    <p>两者其实并不矛盾：<strong>生成确实变快、变便宜了；但“能不能放心让它无人值守地进生产”是另一个问题，后者还没有被任何基准证明。</strong></p>
+
+    <p>所以“3–5 倍”“10 倍”都应读作<strong>上限性自报</strong>，而不是可复现的定论。真正可核查的，只有 Hitachi 那组跨度十余年的历史数据——它恰好说明：产线重整带来的改善是真实的，但需要十年才兑现。</p>
+  </section>
+
+  <section id="s9" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">09</span>
+      <div>
+        <h2>共识与分歧</h2>
+        <p class="sec-sub">Consensus &amp; Divergence</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="col cons">
+        <span class="tag">共识 · 多家独立来源一致</span>
+        <ol>
+          <li><strong>软件工厂 ≠ 更强的编码助手</strong>，而是一套“接收任务 → 产出代码 → 验证 → 回流改进”的完整工程系统；人从“作者”转向“设计者 / 审批者”。</li>
+          <li><strong>验证是瓶颈，不是生成。</strong>Osmani、QA.tech、Katalon、Codacy、Agent Baseline 从不同角度指向同一结论。</li>
+          <li><strong>自主权必须靠检查“挣来”</strong>，不能默认授予；决策与执行权限必须分离——模型只能 propose，策略 authorize，基础设施 enforce。</li>
+          <li><strong>历史连续性</strong>：1968 Bemer → 日本工厂 → Greenfield / Short（2004）→ 微软 synch-and-stabilize → 2026 AI 工厂，都在回答同一个问题——如何把“手艺作坊式”的软件开发，变成可度、可控、可复用的“工厂式”生产。</li>
+        </ol>
+      </div>
+
+      <div class="col div">
+        <span class="tag">分歧 · 尚未收敛</span>
+        <ol>
+          <li><strong>“光工厂 vs 暗工厂”的终点在哪。</strong>StrongDM 主张“代码不写也不审”，激进走向无人；Osmani 则警告无人循环会带来“认知缴械”。这是价值判断，不是技术判断题。</li>
+          <li><strong>生产率数字不可比。</strong>3–5 倍、10 倍、60–90% 口径各异，缺乏统一基准，信度存疑。</li>
+          <li><strong>“软件工厂”是否真的是新东西</strong>，还是旧“CASE / 生产线”叙事的 AI 翻版——有人视其为 Gartner 式炒作，有人认为 2026 年的智能体让它第一次“真的可落地”。</li>
+          <li><strong>谁来为“暗工厂”的产出负责</strong>（责任与合规归属）尚未有共识。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="s10" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">10</span>
+      <div>
+        <h2>风险与开放问题</h2>
+        <p class="sec-sub">Risks &amp; Open Questions</p>
+      </div>
+    </div>
+
+    <div class="risks">
+      <div class="risk">
+        <span class="rk">R1</span>
+        <strong>认知缴械（cognitive surrender）</strong>
+        <p>人停止读代码 → 停止理解系统 → 故障时无人能救。</p>
+      </div>
+      <div class="risk">
+        <span class="rk">R2</span>
+        <strong>Token 燃烧</strong>
+        <p>循环失控反复生成 / 重跑，成本与能耗非线性上升。</p>
+      </div>
+      <div class="risk">
+        <span class="rk">R3</span>
+        <strong>供应链攻击面</strong>
+        <p>幻觉包名 + slopsquatting，让“自动合并的 PR”变成投毒入口。</p>
+      </div>
+      <div class="risk">
+        <span class="rk">R4</span>
+        <strong>“shipping slop”（Dex Horthy）</strong>
+        <p>工厂如果验证没跟上，就会大规模产出“能跑但没人理解的烂代码”。</p>
+      </div>
+      <div class="risk">
+        <span class="rk">R5</span>
+        <strong>组织采纳障碍</strong>
+        <p>审批链、合规、责任归属、既有团队的角色重构，比技术更难。</p>
+      </div>
+      <div class="risk">
+        <span class="rk">R6</span>
+        <strong>评估缺口</strong>
+        <p>现有基准（SWE-bench 一类）测不出多仓库、长时程、供应链安全，需要 SWE-Lancer / SWE-Compass 这类新基准来补。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s11" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">11</span>
+      <div>
+        <h2>判断与行动信号</h2>
+        <p class="sec-sub">Verdict &amp; Signals</p>
+      </div>
+    </div>
+
+    <div class="judgment">
+      <span class="jlabel">一句话判断</span>
+      <p>软件工厂正在把<strong>“验证”</strong>变成决定成败的工序，而这一步目前还没有被任何一家模型或平台真正解决；<strong>谁先把“生成”和“验证”做成同一台机器里的两道可靠工序，谁就拿到了 2026 年之后 agentic 软件工程的主导权。</strong></p>
+    </div>
+
+    <ol class="signals">
+      <li>
+        <strong>看验证层，不看生成层。</strong>
+        <span>关注独立质量闸门（QC station）、可复现的评估器（holdout / 评测集分离）、自动合并前的证据链——这些是工厂能否“暗下去”的前提。</span>
+      </li>
+      <li>
+        <strong>跟踪 SWE-bench 之外的新基准</strong>
+        <span>看 SWE-Lancer、SWE-Compass 的长期任务完成率，而非单仓库修 bug 分数。</span>
+      </li>
+      <li>
+        <strong>看“暗工厂占比”的边界</strong>
+        <span>哪些环节可以无人、哪些必须留人，是每家厂商策略分化的观察点。</span>
+      </li>
+      <li>
+        <strong>警惕生产率自报</strong>
+        <span>把 3–5 倍、10 倍当“上限信号”，要配以缺陷率、返工率、供应链事故率的“下限信号”一起读。</span>
+      </li>
+    </ol>
+  </section>
+
+  <section id="s12" class="section reveal">
+    <div class="sec-head">
+      <span class="sec-num">12</span>
+      <div>
+        <h2>主要来源</h2>
+        <p class="sec-sub">Sources</p>
+      </div>
+    </div>
+
+    <ul class="sources">
+      <li>
+        <span class="src-title">Addy Osmani, <em>Software Factories, Light and Dark</em></span>
+        <span class="src-meta">2026-07-20 · addyosmani.com/blog/software-factories</span>
+      </li>
+      <li>
+        <span class="src-title">Addy Osmani, <em>Loop Engineering</em></span>
+        <span class="src-meta">2026-06-07 · addyosmani.com/blog/loop-engineering</span>
+      </li>
+      <li>
+        <span class="src-title">Dan Shapiro, <em>The Five Levels: from Spicy Autocomplete to the Dark Factory</em></span>
+        <span class="src-meta">2026-01-23</span>
+      </li>
+      <li>
+        <span class="src-title">Justin McCarthy, <em>Software Factories and the Agentic Moment</em></span>
+        <span class="src-meta">2026-02-06 · StrongDM</span>
+      </li>
+      <li>
+        <span class="src-title">Michael Cusumano, <em>Japan's Software Factories: A Challenge to U.S. Management</em></span>
+        <span class="src-meta">Oxford University Press, 1991</span>
+      </li>
+      <li>
+        <span class="src-title">Agent Baseline, <em>The Secure Software Factory: A Reference Architecture</em></span>
+        <span class="src-meta">v1.0-draft, 2026-10-13 · github.com/agentbaseline</span>
+      </li>
+      <li>
+        <span class="src-title">BCG Platinion, <em>The Agentic Software Factory</em></span>
+        <span class="src-meta">2026-03</span>
+      </li>
+      <li>
+        <span class="src-title">Gartner, <em>Innovation Insight: AI Software Factories</em></span>
+        <span class="src-meta">2026-09-17</span>
+      </li>
+      <li>
+        <span class="src-title">GitLab, <em>GitLab Announces the Foundation for the Governed Software Factory</em></span>
+        <span class="src-meta">2026-10-06</span>
+      </li>
+      <li>
+        <span class="src-title">Factory.ai, <em>Factory 2.0: From coding agents to software factories</em></span>
+        <span class="src-meta">2026-06-15</span>
+      </li>
+      <li>
+        <span class="src-title">Katalon / QA.tech / Codacy，关于“验证是缺失一环”的系列文章</span>
+        <span class="src-meta">2026</span>
+      </li>
+      <li>
+        <span class="src-title">Julian Tellez, <em>What Is a Software Factory? History, Examples and AI Agents</em></span>
+        <span class="src-meta">env.dev / darkfactory.dev</span>
+      </li>
+      <li>
+        <span class="src-title">env.dev / darkfactory.dev，暗工厂机制说明</span>
+        <span class="src-meta">2026</span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-left">
+    <div class="footer-kicker">研究简报 · 软件工厂</div>
+    <p class="footer-note">内容整理自公开来源，数字多为厂商或咨询机构自报，请结合原始文献阅读。<br>版面为阅读而设计，不构成投资或采购建议。</p>
+  </div>
+  <a href="https://deerflow.tech" target="_blank" rel="noopener" class="deerflow-badge">Created By Deerflow</a>
+</footer>
+
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+
+<script>
+(function () {
+  var bar = document.getElementById('bar');
+  var totop = document.getElementById('totop');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    if (totop) totop.classList.toggle('show', y > 600);
+
+    var best = null, bestDist = Infinity;
+    sections.forEach(function (sec) {
+      var d = Math.abs(sec.getBoundingClientRect().top - 120);
+      if (d < bestDist) { bestDist = d; best = sec; }
+    });
+    if (best) {
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + best.id);
+      });
+    }
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  if (totop) {
+    totop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  var raf = false;
+  window.addEventListener('scroll', function () {
+    if (!raf) {
+      raf = true;
+      window.requestAnimationFrame(function () { onScroll(); raf = false; });
+    }
+  }, { passive: true });
+
+  onScroll();
+})();
+</script>
+</body>
+</html>
